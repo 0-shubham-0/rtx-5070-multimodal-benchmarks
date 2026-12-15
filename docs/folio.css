@@ -574,6 +574,15 @@
     font-size: 12px;
     padding: 8px 4px;
   }
+  /* Align the bar with the name and GB value, independent of wrapped details. */
+  .weightRow::before {
+    inset-block: 4px auto;
+    height: 23px;
+  }
+  .weightRow span:first-child,
+  .weightRow strong {
+    align-self: start;
+  }
   .weightRow span:first-child {
     grid-column: 1;
     grid-row: 1;
