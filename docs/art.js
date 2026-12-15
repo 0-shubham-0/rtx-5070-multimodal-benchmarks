@@ -2,12 +2,12 @@ const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join("");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function engraving() {
-  return `<svg class="art" viewBox="0 0 500 265" aria-hidden="true">
+  return `<svg class="art" viewBox="0 -5 500 292" role="button" tabindex="0" aria-label="Spin the GPU fans. Press repeatedly to speed them up."><title>Click repeatedly to spin faster</title>
   <defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="currentColor"/></pattern>
   <g id="fan">
   <circle r="73" fill="currentColor"/><circle r="68" fill="none" stroke="ivory"/>
   ${repeat(13, (i) => `<g transform="rotate(${(i * 360) / 13})"><path d="M-9 -20Q-19 -49 8 -65L28 -59Q0 -46 3 -20Z" fill="ivory"/><path d="M-5 -22Q-13 -50 16 -63" fill="none" stroke="black" stroke-width="2"/></g>`)}
-  <circle r="23" fill="ivory"/><circle r="19" fill="url(#hatch)" stroke="black"/><circle r="12"/></g></defs>
+  <circle r="23" fill="ivory"/><circle r="19" fill="url(#hatch)" stroke="black"/><circle r="12" fill="currentColor"/><path d="M0 -8V-4" stroke="ivory" stroke-width="3" stroke-linecap="round"/></g></defs>
   <circle cx="317" cy="128" r="122" fill="#e64823"/>
   <g transform="translate(74 98) skewY(-10)" stroke="currentColor" stroke-width="2" fill="#faf7ee">
   <path d="M0 0l-42 -27h366l42 27v149l-34 18H0Z" fill="url(#hatch)"/>

@@ -1069,15 +1069,9 @@ article a {
   margin: 15px auto;
 }
 .tier.many > div,
-.branches,
-.roots,
 .legend {
-  max-height: 410px;
   overflow: auto;
   overscroll-behavior: contain;
-}
-.tier.many > div,
-.legend {
   max-height: 175px;
 }
 @media (max-width: 700px) {
@@ -1126,47 +1120,12 @@ article a {
 .chart:active {
   cursor: grabbing;
 }
-[data-art] {
-  position: absolute;
-  bottom: 18px;
-  right: 12px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--panel);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  font: 21px Arial;
-  z-index: 2;
-}
-[data-art][aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--bg);
-}
-.running .blade {
-  animation: spin 1s linear infinite;
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .running .blade {
-    animation: none;
-    transform: rotate(14deg);
-  }
-}
 @media (max-width: 700px) {
   #network {
     opacity: 0.33;
   }
   .folio #network {
     opacity: 0.25;
-  }
-  [data-art] {
-    bottom: 10px;
-    right: 4px;
   }
 }
 

@@ -111,7 +111,7 @@ function launchGuide() {
         `<div><span>${esc(name)} (${n})</span><meter max="1" value="${score}"></meter>${pct(score)}</div>`,
     )
     .join("")}</div>
-  <h2>How the test runs</h2><p>${info.scoring} Each prompt gets one attempt with an 8,192-token context and a 4,096-token output limit. Missing answers count as wrong. Timing includes any reasoning before the final answer.</p>
+  <h2>How the test runs</h2><p>${info.scoring} Each prompt gets one attempt with an 8,192-token ${term("context","context")} and an output limit of 4,096 ${term("tokens","token")}. Missing answers count as wrong. Timing includes any reasoning before the final answer.</p>
   <div class="tasks"><a href="${repo}/raw/main/${k}/cases.csv" download>Questions CSV ↓</a><a href="${repo}/raw/main/${k}/results.csv" download>Results CSV ↓</a><button data-guide-method>Test setup</button></div></div>`;
   $("[data-guide-method]").onclick = methodology;
   function show() {

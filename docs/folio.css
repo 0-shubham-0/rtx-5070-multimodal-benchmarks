@@ -19,9 +19,15 @@
 }
 .folio #intro .art {
   color: #22221e;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  overflow: visible;
+  outline: none;
 }
-.folio #intro [data-art] {
-  font: 600 13px Plex;
+.folio #intro .art:focus-visible > circle {
+  stroke: currentColor;
+  stroke-dasharray: 3 5;
+  stroke-width: 2;
 }
 .folio #tools {
   position: sticky;
@@ -93,9 +99,13 @@
 .folio .chapter .legend {
   max-height: 155px;
 }
-.folio .chapter .branches,
-.folio .chapter .roots {
-  max-height: 590px;
+/* Touch users scroll the page, including when a swipe starts on a model. */
+@media (min-width: 941px) and (hover: hover) and (pointer: fine) {
+  .folio .chapter .branches,
+  .folio .chapter .roots {
+    max-height: 590px;
+    overflow: auto;
+  }
 }
 .folio .chapter .tier:not(.many) > div {
   max-height: none;
@@ -187,9 +197,6 @@
   .folio #intro .art > circle {
     transform-origin: center;
     animation: sunrise 1.15s 0.12s both;
-  }
-  .folio #intro .blade {
-    animation: none;
   }
   .folio #intro small,
   .folio #intro h1,
@@ -491,7 +498,7 @@
 }
 .quantMore {
   align-items: start;
-  margin: 10px 0 18px;
+  margin: 0 0 4px;
   position: relative;
 }
 .quantMore details {
@@ -507,8 +514,9 @@
   right: 0;
   top: 0;
 }
-.quantMore .weightRow {
-  color: var(--ink);
+.quantMore details[open] summary span:first-child,
+.quantMore details:not([open]) summary span:last-child {
+  display: none;
 }
 .future {
   margin: 32px 0 0;
@@ -536,11 +544,16 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .weightTools label span {
+    transition:
+      background-color 0.45s,
+      border-color 0.45s;
+  }
   .weightTools label span:before {
-    transition: transform 0.2s;
+    transition: transform 0.48s cubic-bezier(0.22, 0.7, 0.26, 1);
   }
   .arrived .weightRow:before {
-    animation: fill-bar 0.62s ease-out both;
+    animation: fill-bar 0.84s ease-out both;
   }
 }
 @media (max-width: 1040px) {
@@ -597,4 +610,233 @@
   .future a {
     margin-left: 0;
   }
+}
+
+.weightKey {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.weightKey::before {
+  content: "";
+  width: 24px;
+  height: 12px;
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.weightRow:not(.reference)::before {
+  opacity: 1;
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.weightRow:not(.reference) strong {
+  color: var(--accent);
+}
+@media (hover: hover) {
+  .weightRow:not(.reference):hover::before {
+    background: color-mix(in srgb, var(--accent) 24%, transparent);
+  }
+}
+
+/* Dotted terms keep the surrounding text's typography and work in both modes. */
+.folio button.term.firstTerm,
+.folio .labels .firstTerm {
+  text-decoration: underline dotted var(--accent) 1.5px;
+  text-underline-offset: 0.23em;
+}
+.folio button.term {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  cursor: help;
+  border-radius: 2px;
+}
+.folio button.term.firstTerm {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.folio button.term:is(:focus-visible, :hover) {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.definition {
+  position: fixed;
+  inset: auto;
+  z-index: 100;
+  width: min(300px, calc(100vw - 20px));
+  margin: 0;
+  padding: 12px 15px;
+  border: 0;
+  border-left: 3px solid var(--accent);
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 6px 20px #0002;
+  font:
+    500 14px/1.55 Manrope,
+    sans-serif;
+  text-align: left;
+}
+
+/* Keep native scrolling and a wider drag target around the visible thumb. */
+@media (forced-colors: none) {
+  .folio {
+    --scroll-thumb: color-mix(in srgb, var(--dim) 74%, var(--bg));
+    --scroll-track: color-mix(in srgb, var(--line) 36%, var(--bg));
+  }
+  @supports selector(::-webkit-scrollbar) {
+    .folio::-webkit-scrollbar,
+    .folio *::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    .folio::-webkit-scrollbar-track,
+    .folio *::-webkit-scrollbar-track {
+      background: var(--scroll-track);
+      border-radius: 12px;
+    }
+    .folio::-webkit-scrollbar-thumb,
+    .folio *::-webkit-scrollbar-thumb {
+      min-height: 42px;
+      min-width: 42px;
+      border: 3px solid transparent;
+      border-radius: 12px;
+      background: var(--scroll-thumb) padding-box;
+    }
+    .folio::-webkit-scrollbar-thumb:hover,
+    .folio *::-webkit-scrollbar-thumb:hover {
+      background-color: var(--accent);
+      border-width: 2px;
+    }
+    .folio::-webkit-scrollbar-thumb:active,
+    .folio *::-webkit-scrollbar-thumb:active {
+      background-color: var(--ink);
+    }
+    .folio *::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    .folio,
+    .folio * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    }
+  }
+}
+
+#family .tree {
+  position: relative;
+}
+#family .branches.leaving {
+  position: absolute;
+  bottom: auto;
+  top: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+/* Expand the reference rows in place so tested builds stay visible throughout. */
+#family .branches {
+  overflow-anchor: none;
+}
+#family .revealFile,
+#family .referenceNote {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.26s ease,
+    visibility 0.26s;
+}
+#family .revealFile > div,
+#family .referenceNote > div {
+  min-height: 0;
+  overflow: hidden;
+}
+#family .quantMore {
+  max-height: 0;
+  visibility: hidden;
+  opacity: 0;
+  overflow: hidden;
+  margin: 0;
+}
+#family .groupScale,
+#family:has(#references:checked) .familyScale {
+  display: none;
+}
+#family:has(#references:checked) .groupScale {
+  display: inline;
+}
+#family:has(#references:checked) .weightRow::before {
+  width: var(--group-bar);
+}
+#family:has(#references:checked) .quantMore,
+#family:has(#references:checked) .referenceNote,
+#family:has(#references:checked) .revealFile:not(.additional),
+#family:has(#references:checked) .quantMore:has(details[open]) ~ .additional {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+#family:has(#references:checked) .quantMore {
+  max-height: 70px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #family .revealFile,
+  #family .referenceNote,
+  #family .quantMore {
+    transition:
+      grid-template-rows 0.95s cubic-bezier(0.45, 0, 0.18, 1),
+      max-height 0.8s ease,
+      opacity 0.5s ease,
+      visibility 0.95s;
+  }
+  #family:has(#references:checked) .revealFile:not(.additional),
+  #family:has(#references:checked) .quantMore:has(details[open]) ~ .additional {
+    transition-delay: 0s, 0s, 0.24s, 0s;
+  }
+  #family .weightRow::before {
+    transition: width 0.95s cubic-bezier(0.45, 0, 0.18, 1);
+  }
+}
+
+/* Keep explicit controls responsive without the stagger or sliding panels. */
+@media (prefers-reduced-motion: reduce) {
+  #family .revealFile,
+  #family .referenceNote,
+  #family .quantMore {
+    transition:
+      grid-template-rows 0.48s ease,
+      max-height 0.48s ease,
+      opacity 0.4s ease,
+      visibility 0.48s;
+  }
+  #family .weightRow::before {
+    transition: width 0.48s ease;
+  }
+  .weightTools label span:before {
+    transition: transform 0.32s ease;
+  }
+}
+
+/* Wind and loose type stay inside the illustration area. */
+.folio #intro > .gust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  z-index: 2;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+  color: var(--accent);
+}
+.gust span, .gust i {
+  position: absolute;
+}
+.gust span {
+  translate: 0 -50%;
+}
+.gust i {
+  height: 2px;
+  border-radius: 100%;
+  transform-origin: left;
+  background: linear-gradient(90deg, transparent, var(--accent));
 }

@@ -49,6 +49,6 @@ function remixes() {
     <div class="tiles">${diff.map(({ state, k, r }, i) => `<button data-tile="${i}" aria-label="${esc(B.suites[k].title)} question ${i + 1}" aria-pressed="${active === diff[i]}" class="change${state}">${state === 1 ? "+" : state === -1 ? "−" : "·"}</button>`).join("")}</div>
     <p>Each square is one question. The counts give every question equal weight. The headline percentages give each test equal weight.</p>
     <div class="sampleNote">${esc(B.suites[active.k].title)} &nbsp; · &nbsp; ${esc(active.r.answer || "Missing")} → ${esc(active.s.answer || "Missing")} &nbsp; <a href="?test=${active.k}&amp;question=${encodeURIComponent(active.r.id)}">Read this question ↗</a></div>
-    <p>Training changes and quantization can both affect scores. This comparison cannot isolate their individual effects.</p></div>`
+    <p>Training changes and ${term("quantization","quant")} can both affect scores. This comparison cannot isolate their individual effects.</p></div>`
   );
 }

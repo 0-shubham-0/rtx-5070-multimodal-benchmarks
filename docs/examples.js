@@ -105,7 +105,7 @@ function launchExamples() {
     <div class="sampleGrid">${pair
       .map((d, i) => {
         const row = sets[i].get(c.id);
-        return `<div class="output"><button data-id="${d.id}">${logo(d.family)}${esc(d.label)} ↗</button><h3>${esc(row.answer || "No answer")} <span class="pass${row.passed}">${row.passed ? "✓ Correct" : "× Incorrect"}</span></h3><p>${row.sec.toFixed(2)} seconds ${row.tok != null ? " · " + row.tok + " tokens" : ""} ${esc(row.note || "")}</p></div>`;
+        return `<div class="output"><button data-id="${d.id}">${logo(d.family)}${esc(d.label)} ↗</button><h3>${esc(row.answer || "No answer")} <span class="pass${row.passed}">${row.passed ? "✓ Correct" : "× Incorrect"}</span></h3><p>${row.sec.toFixed(2)} seconds ${row.tok != null ? " · " + row.tok + " " + term("tokens","token") : ""} ${esc(row.note || "")}</p></div>`;
       })
       .join("")}</div>${pager(matches.length)}`);
   }

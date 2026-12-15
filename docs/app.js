@@ -148,7 +148,7 @@ function tierList(list) {
   return (
     heading(
       "Model tier list",
-      "Average accuracy on the knowledge and math tests. Select a build for its report.",
+      `Average ${term("accuracy","overall")} on the knowledge and math tests. Select a ${term("build","build")} for its report.`,
     ) +
     legend() +
     (list.length
@@ -189,13 +189,13 @@ function table(list) {
   const rows = measured(list),
     n = 8;
   const headingCell = (k, t) =>
-    `<button data-sort="${k}">${t} ${sort === k ? (k === "acc" ? "↓" : "↑") : "↕"}</button>`;
+    `<button data-sort="${k}" ${helpAttributes({acc:suite?"accuracy":"overall",time:suite?"median":"time",vram:"vram",file:"file"}[k])}>${t} ${sort === k ? (k === "acc" ? "↓" : "↑") : "↕"}</button>`;
   return (
     heading(
       "Benchmark results",
       suite
-        ? "Accuracy and median time per answer."
-        : "Average accuracy and average of the two median answer times.",
+        ? `${term("Accuracy","accuracy")} and ${term("median","median")} time per answer.`
+        : `Average ${term("accuracy","overall")} and average of the two ${term("median","median")} answer times.`,
       testPicker(),
     ) +
     legend() +
@@ -217,7 +217,7 @@ function plot(list) {
   const d = rows.find((x) => x.id === selected) || rows[0];
   const top =
     heading(
-      "Speed vs. accuracy",
+      `Speed vs. ${term("accuracy",suite?"accuracy":"overall")}`,
       "Look toward the upper left for fast, accurate models.",
       testPicker(),
     ) + legend();
@@ -243,10 +243,10 @@ function plot(list) {
     ["VRAM used", d.vram + " GB"],
     ["Quant", d.quant],
   ]
-    .map(([k, v]) => `<div>${k}<b>${esc(v)}</b></div>`)
+    .map(([k, v]) => `<div>${metricTerm(k,!!suite)}<b>${esc(v)}</b></div>`)
     .join("")}
   <button class="action" data-id="${d.id}">View report ↗</button></aside></div>
-  <p>Time uses a logarithmic scale. ${suite ? "Each point shows the median time for one test." : "Each point averages accuracy and median time across knowledge and math."}</p>`
+  <p>Time uses a ${term("logarithmic scale","log")}. ${suite ? "Each point shows the median time for one test." : "Each point averages accuracy and median time across knowledge and math."}</p>`
   );
 }
 const metrics = [
@@ -283,7 +283,7 @@ function compare() {
             .join("")}</select>`,
       )
       .join("<b>vs</b>")}</div>
-  ${[metrics[0], ...suites.map((k) => [B.suites[k].title, (d) => pct(tests[k].get(d.key)?.acc)]), ...metrics.slice(1)].map(([key, fn]) => `<div>${pair.map((m) => `<b>${esc(fn(m))}</b>`).join(`<span>${esc(key)}</span>`)}</div>`).join("")}
+  ${[metrics[0], ...suites.map((k) => [B.suites[k].title, (d) => pct(tests[k].get(d.key)?.acc)]), ...metrics.slice(1)].map(([key, fn]) => `<div>${pair.map((m) => `<b>${esc(fn(m))}</b>`).join(`<span>${metricTerm(key)}</span>`)}</div>`).join("")}
   <div>${pair.map((m) => `<button class="action" data-id="${m.id}">Report ↗</button>`).join("<span></span>")}</div></div>`
   );
 }
@@ -316,15 +316,15 @@ function modal(html) {
 }
 function methodology() {
   modal(`<small>The Local Index</small><h2>How we test</h2>
-  <p>We ran Ollama on Windows 11 Pro with an RTX 5070 (12 GB), Ryzen 7 9700X and 32 GB of RAM. Larger models can use system RAM. Measured VRAM alone doesn’t tell you whether a model fits entirely on the GPU.</p>
+  <p>We ran Ollama on Windows 11 Pro with an RTX 5070 (12 GB), Ryzen 7 9700X and 32 GB of RAM. Larger models can use system RAM. Measured ${term("VRAM","vram")} alone doesn’t tell you whether a model fits entirely on the GPU.</p>
   ${suites.map((k) => `<h3>${esc(B.suites[k].title)} · ${B.suites[k].cases.length} questions</h3><p>${{ letters: "Counting letters in words without tools. Only a subset of builds took this test.", "mmlu-pro": "Multiple-choice knowledge questions across 14 subjects.", "math-500": "Competition math problems with integer answers." }[k] || "See the published question set."}</p>`).join("")}
-  <h3>How to read the scores</h3><p>We average MMLU-Pro and MATH-500 accuracy equally before rounding. A starts at 83%, B at 75%, C at 65% and D is below 65%. Builds missing either test have no tier. Small differences can reflect chance on these samples.</p>
-  <p>Time includes reasoning and ends at the last token. Overall time averages the two test medians. Answers cut off at the output limit count as wrong.</p>
+  <h3>How to read the scores</h3><p>We average MMLU-Pro and MATH-500 ${term("accuracy","accuracy")} equally before rounding. A starts at 83%, B at 75%, C at 65% and D is below 65%. Builds missing either test have no tier. Small differences can reflect chance on these samples.</p>
+  <p>Time includes reasoning and ends at the last ${term("token","token")}. Overall time averages the two test medians. Answers cut off at the output limit count as wrong.</p>
   <a href="?test=math-500">Explore the tests and sources →</a><br><a href="${repo}" target="_blank" rel="noopener">View the data and scoring code ↗</a>`);
 }
 function report(d) {
   modal(`<small>${esc(d.family)} / Tier ${d.grade}</small><h2>${esc(d.name)}</h2><p>${esc(d.key)}</p>
-  <div class="stats">${metrics.map(([k, fn]) => `<div>${k}<b>${esc(fn(d))}</b></div>`).join("")}</div>
+  <div class="stats">${metrics.map(([k, fn]) => `<div>${metricTerm(k)}<b>${esc(fn(d))}</b></div>`).join("")}</div>
   <h3>Test results</h3>
   ${suites
     .map((k) => {
@@ -348,8 +348,7 @@ document.addEventListener("click", (e) => {
   if (
     !b ||
     !b.isConnected ||
-    b.closest(".guide,.palette,.modeSwitch") ||
-    b.hasAttribute("data-art") ||
+    b.closest(".guide,.palette,.modeSwitch,.term") ||
     b.hasAttribute("data-step")
   )
     return;
@@ -376,7 +375,11 @@ document.addEventListener("click", (e) => {
     family = a.filter;
     page = 0;
   }
-  if ("root" in a) activeFamily = a.root;
+  if ("root" in a) {
+    if (b.getAttribute("aria-pressed") === "true") return;
+    activeFamily = a.root;
+    return transitionFamily();
+  }
   if ("sort" in a) {
     sort = a.sort;
     page = 0;
@@ -404,8 +407,6 @@ document.addEventListener("change", (e) => {
   const t = e.target;
   if (t.id === "references") {
     includeReferences = t.checked;
-    render();
-    $("#references").focus({ preventScroll: true });
     return;
   }
   if (t.hasAttribute("data-remix")) {
