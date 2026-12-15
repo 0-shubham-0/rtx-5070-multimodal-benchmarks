@@ -1,0 +1,43 @@
+id,prompt,expected
+letters-r-strawberry,"How many r's are in the word strawberry? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",3
+letters-s-mississippi,"How many s in mississippi? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",4
+letters-i-mississippi,"Count the letter i in 'mississippi'. At the end, write the final answer as an integer in the form 'Answer: <integer>'.",4
+letters-p-mississippi,"How many times does the letter p appear in mississippi? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",2
+letters-a-banana,"How many a's are in banana? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",3
+letters-e-bookkeeper,"How many e in bookkeeper? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",3
+letters-o-bookkeeper,"How many o's does 'bookkeeper' have? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",2
+letters-t-committee,"How many t's are in committee? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",2
+letters-c-occurrence,"How many c in occurrence? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",3
+letters-l-parallel,"How many l's are in parallel? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",3
+letters-s-necessary,"How many s's are in necessary? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",2
+letters-c-accommodation,"How many c in accommodation? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",2
+letters-o-accommodation,"How many o's are in accommodation? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",3
+letters-s-embarrassment,"How many s in embarrassment? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",2
+letters-r-embarrassment,"How many r's are in embarrassment? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",2
+letters-s-possession,"How many s are in the word possession? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",4
+letters-s-assessment,"How many s in assessment? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",4
+letters-o-onomatopoeia,"How many o's are in onomatopoeia? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",4
+letters-i-indivisibility,"How many i in indivisibility? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",6
+letters-a-abracadabra,"How many a's in abracadabra? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",5
+letters-p-hippopotamus,"How many p in hippopotamus? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",3
+letters-n-unconstitutional,"How many n's are in unconstitutional? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",3
+letters-t-unconstitutional,"How many t in unconstitutional? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",3
+letters-e-tennessee,"How many e's are in Tennessee? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",4
+letters-n-tennessee,"How many n in Tennessee? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",2
+letters-i-antidisestablishmentaria,"How many i's are in antidisestablishmentarianism? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",5
+letters-s-antidisestablishmentaria,"How many s in antidisestablishmentarianism? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",4
+letters-i-supercalifragilisticexpi,"How many i's are in supercalifragilisticexpialidocious? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",7
+letters-c-supercalifragilisticexpi,"How many c in supercalifragilisticexpialidocious? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",3
+letters-o-pneumonoultramicroscopic,"How many o's are in pneumonoultramicroscopicsilicovolcanoconiosis? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",9
+letters-o-the,"How many o's are in 'the quick brown fox jumps over the lazy dog'? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",4
+letters-s-she,"How many s are in 'she sells sea shells by the sea shore'? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",8
+letters-p-peter,"How many p's are in 'Peter Piper picked a peck of pickled peppers'? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",9
+letters-ss-mississippi,"How many times does 'ss' appear in mississippi? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",2
+letters-an-banana,"How many times does 'an' appear in banana? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",2
+letters-len-antidis,"How many letters are in antidisestablishmentarianism? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",28
+letters-len-supercal,"How many letters are in supercalifragilisticexpialidocious? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",34
+letters-len-pneumono,"How many letters are in pneumonoultramicroscopicsilicovolcanoconiosis? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",45
+letters-vowels-onomatopoeia,"How many vowels (a, e, i, o, u) are in onomatopoeia? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",8
+letters-vowels-education,"How many vowels (a, e, i, o, u) are in 'unquestionably educational'? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",12
+letters-distinct-mississippi,"How many different letters are used in mississippi? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",4
+letters-distinct-strawberry,"How many distinct letters does strawberry have? At the end, write the final answer as an integer in the form 'Answer: <integer>'.",8
