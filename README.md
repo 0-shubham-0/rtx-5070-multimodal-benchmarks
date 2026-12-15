@@ -1,5 +1,7 @@
 # Local language models on an RTX 5070 12 GB
 
+[Explore The Local Index](https://0-shubham-0.github.io/rtx-5070-llm-benchmarks/) · [Roadmap](TODO.md)
+
 How accurate and how fast are popular local models on one 12 GB consumer GPU? This repository publishes every scored answer behind three small tests, so you can check each number, rescore it yourself, or run the same questions on your own PC.
 
 | Test | Questions | Builds | What it measures |

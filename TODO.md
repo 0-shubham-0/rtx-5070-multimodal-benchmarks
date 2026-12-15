@@ -1,16 +1,19 @@
-# To do
+# Roadmap
 
 Planned additions, roughly in order. Contributions and reruns on other GPUs are welcome.
 
+## Models and new tests
+
+- [ ] Add newer Qwen and Gemma releases, more Nemotron and gpt-oss builds, community variants, and matched quantizations as Hearth evaluations become available.
+- [ ] Compare text-to-image models on prompt adherence, composition and detail using the same prompts and seeds.
+- [ ] Compare image-to-image edits on instruction following and preservation of the original subject, with before-and-after examples.
+- [ ] Add audio samples for pronunciation, pacing and artifacts, and video clips for motion and frame consistency.
+- [ ] Publish prompts, settings, runtimes, memory measurements and representative failures alongside each modality. Keep scores separate by task.
+
 ## Website
 
-- [ ] Build a clean, fast website from the CSVs in this repository, with no hand-copied numbers. It should include:
-  - accuracy against median time per answer, one chart per test, so models that are both accurate and fast stand out;
-  - VRAM and system-RAM use per build, next to the 12 GB line;
-  - filters for test, model family, quantization, size and thinking mode;
-  - per-question drill-down showing the prompt, the answer key and each model's answer;
-  - a sortable, keyboard-accessible table and a mobile layout;
-  - download links for every CSV and a "run it yourself" panel with the exact command.
+- [x] Build [The Local Index](https://0-shubham-0.github.io/rtx-5070-llm-benchmarks/) from the benchmark CSVs with rankings, families, remix comparisons, interactive charts and scored answers.
+- [ ] Show system RAM use alongside VRAM, add filters for size and thinking mode, and include a command for rerunning each build.
 - [ ] Rebuild the site automatically when the CSVs change, and check every chart against `python benchmark.py`.
 
 ## Data
