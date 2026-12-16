@@ -102,9 +102,11 @@ const pair = [
 ];
 let view = chapters[0],
   query = "",
+  exactModel = null,
   family = "",
   suite = "",
   sort = "acc",
+  descending = true,
   activeFamily = families[0],
   page = 0,
   selected = null;
@@ -120,12 +122,11 @@ $("footer").innerHTML =
   `<button data-method>How we test</button><span>${models.length} builds · ${families.length} families · ${suites.length} tests</span>${method}<a href="${repo}/tree/main/reproduce">Reproduce the tests ↗</a>`;
 const option = (v, label, current) =>
   `<option value="${esc(v)}" ${v === current ? "selected" : ""}>${esc(label)}</option>`;
-const search = () =>
-  `<label class="search">${icon("search")}<input type="search" placeholder="Search models" aria-label="Search models" value="${esc(query)}"></label>`;
 function filtered() {
   return models.filter(
     (d) =>
       (!family || family === d.family) &&
+      (exactModel === null || d.id === exactModel) &&
       query
         .toLowerCase()
         .trim()
@@ -182,14 +183,15 @@ function measured(list) {
         time: suite ? r?.med : d.speed,
       };
     })
-    .filter((d) => d.acc != null)
-    .sort((a, b) => (sort === "acc" ? b.acc - a.acc : a[sort] - b[sort]));
+    .filter((d) => d.acc != null);
 }
 function table(list) {
-  const rows = measured(list),
+  const rows = measured(list).sort((a, b) =>
+      descending ? b[sort] - a[sort] : a[sort] - b[sort],
+    ),
     n = 8;
   const headingCell = (k, t) =>
-    `<button data-sort="${k}" ${helpAttributes({acc:suite?"accuracy":"overall",time:suite?"median":"time",vram:"vram",file:"file"}[k])}>${t} ${sort === k ? (k === "acc" ? "↓" : "↑") : "↕"}</button>`;
+    `<button data-sort="${k}" aria-label="${t}${sort === k ? (descending ? ", descending" : ", ascending") : ""}" ${helpAttributes({acc:suite?"accuracy":"overall",time:suite?"median":"time",vram:"vram",file:"file"}[k])}>${t} ${sort === k ? (descending ? "↓" : "↑") : "↕"}</button>`;
   return (
     heading(
       "Benchmark results",
@@ -272,15 +274,15 @@ function compare() {
     `<a class="compareLink" href="?examples=text&amp;model=${encodeURIComponent(pair[0].key)}&amp;model=${encodeURIComponent(pair[1].key)}">See where these builds disagree →</a><div class="duel"><div>${pair
       .map(
         (d, i) =>
-          `<select aria-label="Model ${i + 1}" data-slot="${i}">${families
+          `<div class="modelPicker">${logo(d.family)}<select aria-label="Model ${i + 1}" data-slot="${i}">${families
             .map(
               (f) =>
                 `<optgroup label="${esc(f)}">${models
                   .filter((m) => m.family === f && m !== pair[1 - i])
-                  .map((m) => option(m.id, m.label + " / " + m.quant, d.id))
+                  .map((m) => `<option value="${m.id}" ${m === d ? "selected" : ""}>${logo(f)}${esc(m.label + " / " + m.quant)}</option>`)
                   .join("")}</optgroup>`,
             )
-            .join("")}</select>`,
+            .join("")}</select></div>`,
       )
       .join("<b>vs</b>")}</div>
   ${[metrics[0], ...suites.map((k) => [B.suites[k].title, (d) => pct(tests[k].get(d.key)?.acc)]), ...metrics.slice(1)].map(([key, fn]) => `<div>${pair.map((m) => `<b>${esc(fn(m))}</b>`).join(`<span>${metricTerm(key)}</span>`)}</div>`).join("")}
@@ -301,6 +303,7 @@ function render() {
 function switchView(k) {
   activateChapter(k);
   query = family = "";
+  exactModel = null;
   page = 0;
   const section = $("#" + k);
   const input = section.querySelector("input");
@@ -324,14 +327,18 @@ function methodology() {
 }
 function report(d) {
   modal(`<small>${esc(d.family)} / Tier ${d.grade}</small><h2>${esc(d.name)}</h2><p>${esc(d.key)}</p>
+  <a class="action profileLink" href="${profileUrl(d)}">Open model profile →</a>
   <div class="stats">${metrics.map(([k, fn]) => `<div>${metricTerm(k)}<b>${esc(fn(d))}</b></div>`).join("")}</div>
-  <h3>Test results</h3>
+  <h3>Test results</h3><div class="reportTests">
   ${suites
     .map((k) => {
       const r = tests[k].get(d.key);
-      return `<button class="test" data-test="${esc(k)}" data-model="${d.id}" ${r ? "" : "disabled"}>${esc(B.suites[k].title)}${r ? `<b>${r.hits}/${r.n} · ${pct(r.acc)}</b> ${r.med.toFixed(2)}s ↗` : "<span>Not tested</span>"}</button>`;
+      return `<button class="test" data-test="${esc(k)}" data-model="${d.id}" ${r ? "" : "disabled"}>
+        <span>${esc(B.suites[k].title)}</span>
+        ${r ? `<b>${r.hits}/${r.n}</b><b>${pct(r.acc)}</b><span>${r.med.toFixed(2)}s ↗</span>` : '<span class="untested">Not tested</span>'}
+      </button>`;
     })
-    .join("")}<p>Select a test to inspect individual answers and timing.</p>
+    .join("")}</div><p>Select a test to inspect individual answers and timing.</p>
   <div class="links"><button class="action" data-versus="${d.id}">Compare build</button><a href="${esc(d.source)}" target="_blank" rel="noopener">Model source ↗</a></div>`);
 }
 function answers(d, k, i = 0) {
@@ -340,7 +347,7 @@ function answers(d, k, i = 0) {
     c = B.suites[k].cases.find((q) => q.id === row.id);
   modal(`<button data-id="${d.id}">← ${esc(d.label)}</button><h2>${esc(B.suites[k].title)}</h2>
   <div class="pages">${[-1, 1].map((step) => `<button data-test="${esc(k)}" data-model="${d.id}" data-index="${i + step}" ${rows[i + step] ? "" : "disabled"}>${step < 0 ? "← Previous" : "Next →"}</button>`).join(`${i + 1} of ${rows.length}`)}</div>
-  <p class="prompt">${formatPrompt(c.prompt, k)}</p><h3>${row.passed ? "Correct" : "Incorrect"} · ${row.sec.toFixed(2)}s</h3><p>Expected <b>${esc(c.expected)}</b></p><p>Model answer <b>${esc(row.answer || "No answer")}</b> ${esc(row.note || "")}</p>`);
+  <p class="prompt">${cleanPrompt(c, k)}</p>${originalPrompt(c.prompt)}<h3>${row.passed ? "Correct" : "Incorrect"} · ${row.sec.toFixed(2)}s</h3><p>Expected <b>${esc(c.expected)}</b></p><p>Model answer <b>${esc(row.answer || "No answer")}</b> ${esc(row.note || "")}</p>`);
 }
 document.addEventListener("click", (e) => {
   if (e.target === dialog) return dialog.close();
@@ -348,7 +355,8 @@ document.addEventListener("click", (e) => {
   if (
     !b ||
     !b.isConnected ||
-    b.closest(".guide,.palette,.modeSwitch,.term") ||
+    (b.closest(".guide") && !b.hasAttribute("data-id")) ||
+    b.closest(".palette,.modeSwitch,.term") ||
     b.hasAttribute("data-step")
   )
     return;
@@ -362,7 +370,7 @@ document.addEventListener("click", (e) => {
     return answers(models[a.model], a.test, Number(a.index || 0));
   if ("versus" in a) {
     dialog.close();
-    if (task) {
+    if (!$("#compare")) {
       location.href = "./?compare=" + a.versus;
       return;
     }
@@ -381,6 +389,7 @@ document.addEventListener("click", (e) => {
     return transitionFamily();
   }
   if ("sort" in a) {
+    descending = sort === a.sort ? !descending : a.sort === "acc";
     sort = a.sort;
     page = 0;
   }
@@ -393,14 +402,28 @@ document.addEventListener("click", (e) => {
     ];
   }
   render();
-  if ("point" in a)
+  if ("sort" in a) {
+    $(`[data-sort="${sort}"]`).focus({ preventScroll: true });
+  }
+  if ("page" in a) {
+    const grid = $("#rank .grid");
+    const next = $(`#rank [data-page="${a.page}"]:enabled`);
+    (next || $("#rank [data-page]:enabled")).focus({ preventScroll: true });
+    if (!reduced) {
+      grid.querySelectorAll("button.row").forEach((row) =>
+        row.animate(
+          [{ opacity: 0, transform: `translateX(${Number(a.page) * 12}px)` },
+           { opacity: 1, transform: "none" }],
+          { duration: 250, easing: "ease-out" },
+        ),
+      );
+    }
+    if (grid.getBoundingClientRect().top < $("#tools").offsetHeight)
+      grid.scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
+  }
+  if ("point" in a) {
     $(`[data-point="${selected}"]`).focus({ preventScroll: true });
-});
-document.addEventListener("input", (e) => {
-  if (e.target.type === "search") {
-    query = e.target.value;
-    page = 0;
-    render();
+    report(models[selected]);
   }
 });
 document.addEventListener("change", (e) => {
@@ -426,6 +449,7 @@ document.addEventListener("change", (e) => {
 });
 if (guide) launchGuide();
 else if (task) launchExamples();
+else if (url.searchParams.has("build")) launchProfile();
 else {
   const target = url.searchParams.get("compare");
   if (target !== null && models[target]) {

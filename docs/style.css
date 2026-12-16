@@ -596,10 +596,34 @@ article a {
   display: block;
   font-size: 16px;
 }
-.test {
-  width: 100%;
+.reportTests {
+  display: grid;
+  grid-template-columns: 1fr max-content max-content 1fr;
+  column-gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.reportTests .test {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: inherit;
   padding: 12px 0;
+  text-align: end;
   font-size: 14px;
+}
+.test > :first-child {
+  text-align: start;
+}
+.test .untested {
+  grid-column: 2 / 4;
+  text-align: center;
+}
+article .links {
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+article .links a {
+  margin: 0;
 }
 .prompt {
   white-space: pre-wrap;
@@ -960,7 +984,11 @@ article a {
   dialog {
     padding: 22px 15px;
   }
-  .test {
+  .reportTests {
+    grid-template-columns: minmax(0, 1fr) repeat(3, max-content);
+    column-gap: 8px;
+  }
+  .reportTests .test {
     font-size: 12px;
   }
   footer {

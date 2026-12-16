@@ -3,13 +3,87 @@ const chapters = ["tiers", "family", "remixes", "rank", "plot", "compare"];
 const preferences = new Map();
 function activateChapter(k) {
   if (!k || k === view) return;
-  preferences.set(view, { query, family, suite, page });
+  preferences.set(view, { query, exactModel, family, suite, page });
   view = k;
-  ({ query, family, suite, page } = preferences.get(k) || {
+  ({ query, exactModel, family, suite, page } = preferences.get(k) || {
     query: "",
+    exactModel: null,
     family: "",
     suite: "",
     page: 0,
+  });
+}
+function mountSearch(k) {
+  const section = $("#" + k);
+  const id = k + "-matches";
+  section.insertAdjacentHTML("afterbegin",
+    `<div class="search">${icon("search")}
+      <input type="search" role="combobox" placeholder="Search models" autocomplete="off"
+        aria-label="Search models in ${esc(views[k])}" aria-autocomplete="list"
+        aria-controls="${id}" aria-expanded="false">
+      <div class="matches" id="${id}" role="listbox" aria-label="Matching models" hidden></div>
+    </div>`);
+  const input = section.querySelector(".search input");
+  const list = section.querySelector(".matches");
+  let active = -1;
+  function close() {
+    active = -1;
+    list.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+  }
+  function suggest() {
+    activateChapter(k);
+    close();
+    if (!query.trim() || exactModel !== null) return;
+    const matches = filtered().filter(m => !suite || tests[suite].has(m.key));
+    if (!matches.length) return;
+    list.innerHTML = matches.map(m =>
+      `<div role="option" id="${id}-${m.id}" data-model="${m.id}" aria-selected="false">
+        ${logo(m.family)}<span>${esc(m.label)}</span><small>${esc(m.quant)}</small>
+      </div>`).join("");
+    list.hidden = false;
+    list.scrollTop = 0;
+    input.setAttribute("aria-expanded", "true");
+  }
+  function update(model) {
+    activateChapter(k);
+    exactModel = model?.id ?? null;
+    if (model) input.value = model.label;
+    query = input.value;
+    page = 0;
+    render();
+    suggest();
+  }
+  input.addEventListener("input", () => update());
+  input.addEventListener("focus", suggest);
+  input.addEventListener("blur", close);
+  list.addEventListener("pointerdown", e => e.preventDefault());
+  list.addEventListener("click", e => {
+    const item = e.target.closest('[role="option"]');
+    if (item) update(models[item.dataset.model]);
+  });
+  input.addEventListener("keydown", e => {
+    if (e.isComposing) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (list.hidden) suggest();
+      if (list.hidden) return;
+      e.preventDefault();
+      const items = list.children;
+      if (active >= 0) items[active].setAttribute("aria-selected", "false");
+      const step = e.key === "ArrowDown" ? 1 : -1;
+      active = active < 0 ? (step > 0 ? 0 : items.length - 1)
+        : (active + step + items.length) % items.length;
+      const item = items[active];
+      item.setAttribute("aria-selected", "true");
+      input.setAttribute("aria-activedescendant", item.id);
+      item.scrollIntoView({ block: "nearest", behavior: "instant" });
+    } else if (!list.hidden && (e.key === "Escape" || e.key === "Enter")) {
+      e.preventDefault();
+      if (e.key === "Enter" && active >= 0)
+        update(models[list.children[active].dataset.model]);
+      else close();
+    }
   });
 }
 function mountIndex() {
@@ -25,13 +99,7 @@ function mountIndex() {
   for (const k of chapters) {
     activateChapter(k);
     render();
-    if (["family", "rank", "plot", "tiers"].includes(k)) {
-      const section = $("#" + k);
-      section.insertAdjacentHTML("afterbegin", search());
-      section
-        .querySelector("input")
-        .setAttribute("aria-label", "Search models in " + views[k]);
-    }
+    if (["family", "rank", "plot", "tiers"].includes(k)) mountSearch(k);
   }
   // Select the chapter before the shared event handlers apply changes to its local filters.
   for (const type of ["click", "input", "change", "pointerdown"]) {

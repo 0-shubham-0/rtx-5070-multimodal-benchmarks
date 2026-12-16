@@ -35,6 +35,7 @@
   };
   const root = document.documentElement,
     key = "dev-colors-folio";
+  const url = new URL(location.href);
   const picker = document.createElement("div");
   picker.className = "palette";
   picker.innerHTML = `<button class="togglePalette" title="Preview colors" aria-label="Preview colors" aria-expanded="false"><span></span></button>
@@ -94,7 +95,6 @@
   const mode = document.createElement("button");
   {
     mode.className = "modeSwitch";
-    $("header .links").prepend(mode);
     mode.onclick = () => {
       dark = !dark;
       localStorage.setItem("folio-mode", dark ? "dark" : "light");
@@ -127,25 +127,29 @@
     localStorage.setItem(key, name);
   }
   apply(localStorage.getItem(key));
-  if (url.searchParams.has("clean")) {
-    document.querySelectorAll('a[href^="?"],a[href="./"]').forEach((a) => {
-      const link = new URL(a.href);
-      link.searchParams.set("clean", "1");
-      a.href = link;
+  document.addEventListener("DOMContentLoaded", mount);
+  function mount() {
+    $("header .links").prepend(mode);
+    if (url.searchParams.has("clean")) {
+      document.querySelectorAll('a[href^="?"],a[href="./"]').forEach((a) => {
+        const link = new URL(a.href);
+        link.searchParams.set("clean", "1");
+        a.href = link;
+      });
+      return;
+    }
+    // Position beside the site navigation so it never covers results or dialogue controls.
+    $("header .links").prepend(picker);
+    toggle.onclick = () => open(panel.hidden);
+    panel.onclick = (e) => {
+      const b = e.target.closest("button");
+      if (b) apply(b.dataset.theme);
+    };
+    document.addEventListener("pointerdown", (e) => {
+      if (!picker.contains(e.target)) open(false);
     });
-    return;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") open(false);
+    });
   }
-  // Position beside the site navigation so it never covers results or dialogue controls.
-  $("header .links").prepend(picker);
-  toggle.onclick = () => open(panel.hidden);
-  panel.onclick = (e) => {
-    const b = e.target.closest("button");
-    if (b) apply(b.dataset.theme);
-  };
-  document.addEventListener("pointerdown", (e) => {
-    if (!picker.contains(e.target)) open(false);
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") open(false);
-  });
 })();

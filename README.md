@@ -6,13 +6,15 @@ Which AI models run well on an **RTX 5070 with 12 GB of VRAM**? I test local mod
 
 | Task | What I compare | Published results |
 |---|---|---|
-| Text | Accuracy, response time and memory use | [16 builds, 1,726 scored answers](#text-results) |
+| Text | Accuracy, response time and memory use | [16 builds, 2,428 test records](#text-results) |
 | Image generation | How closely images match the prompt, composition and detail | Pending |
 | Image editing | Whether edits follow instructions and preserve the subject | Pending |
 | Video | Motion and consistency across frames | Pending |
 | Audio | Pronunciation, pacing and audible artifacts | Pending |
 
 ## Published text benchmarks
+
+Open a model’s report and choose **Open model profile** to compare builds. The [Outputs tab](https://0-shubham-0.github.io/rtx-5070-multimodal-benchmarks/?build=gemma4%3A26b&layout=outputs) shows individual questions, recorded replies, answer keys and timings. The profiles include 672 BIG-Bench Hard results and 30 hard letter-counting results in addition to the three CSV suites below. Only MMLU-Pro and MATH-500 determine the overall ranking.
 
 On the MMLU-Pro sample, Qwen 3.6 35B answered 47 of 60 questions correctly at a median of 4.15 seconds per answer. Gemma 4 E4B got 41 right in 0.70 seconds per answer. [Compare the full results](#mmlu-pro-sample) or open a test folder below to inspect individual prompts, answer keys and model answers.
 
@@ -30,7 +32,7 @@ On the MMLU-Pro sample, Qwen 3.6 35B answered 47 of 60 questions correctly at a 
 python benchmark.py
 ```
 
-This rescores all 1,726 published rows against the answer keys and prints every table below. It needs Python 3.10+ and nothing else. `python benchmark.py --markdown` prints the tables exactly as they appear here.
+This rescores all 1,726 CSV rows against the answer keys and prints every table below. It needs Python 3.10+ and nothing else. `python benchmark.py --markdown` prints the tables exactly as they appear here.
 
 ## Run it on your own machine
 
@@ -132,6 +134,6 @@ Each table is sorted by accuracy within its own test. They are not a combined ra
 
 ## Files
 
-Each test folder has `cases.csv`, with the exact prompt, topic and answer key, and `results.csv`, with one row per model and question: the extracted answer, pass/fail, seconds, output tokens and a note when the answer was cut off. The files join on `id` and `model`. Full model replies are not published, but the extracted answers are enough to rescore every row.
+Each test folder has `cases.csv` with the exact prompt, topic and answer key. In `results.csv`, each model and question has a row with the extracted answer, pass/fail, seconds, output tokens and a note when the answer was cut off. The files join on `id` and `model`. The website loads archived reply text and the two additional suites from `docs/replies.js`. Separate reasoning logs are excluded.
 
 [TODO.md](TODO.md) lists planned additions. The repository is under the [MIT licence](LICENSE). The MMLU-Pro and MATH-500 questions are redistributed under their own MIT licences. [NOTICE.md](NOTICE.md) has the details.

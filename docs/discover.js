@@ -1,11 +1,3 @@
-const cleanPrompt = (c, k) =>
-  formatPrompt(
-    c.prompt
-      .replace(/^.*?Answer: <.*?>'\.\s*\n\s*/, "")
-      .replace(/ At the end, write the final answer.*$/, "")
-      .trim(),
-    k,
-  );
 const knowledge = "mmlu-pro";
 let remixIndex = 0,
   caseIndex = 0;

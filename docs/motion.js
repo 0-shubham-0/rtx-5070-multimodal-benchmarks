@@ -1,5 +1,5 @@
 // Artwork is optional. Every benchmark remains usable without gestures.
-if (!task && !guide) {
+if (!task && !guide && $(".art")) {
   const intro = $("#intro");
   const art = $(".art");
   const fans = art.querySelectorAll(".blade");
@@ -192,7 +192,7 @@ if (!task && !guide) {
     addEventListener("scroll", drift, { passive: true });
   }
   // Drag through the map to scrub between builds, including tightly clustered results.
-  let tracking = false;
+  let tracking = null;
   function scrub(e) {
     const points = [...document.querySelectorAll(".point")];
     if (!points.length) return;
@@ -214,12 +214,20 @@ if (!task && !guide) {
   const content = $("#content");
   content.onpointerdown = (e) => {
     if (!e.target.closest(".chart")) return;
-    tracking = true;
-    content.setPointerCapture(e.pointerId);
-    scrub(e);
+    tracking = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    // Leave a tap on a model intact. Capture only when the user drags.
+    if (!e.target.closest(".point")) {
+      content.setPointerCapture(e.pointerId);
+      scrub(e);
+    }
   };
   content.onpointermove = (e) => {
-    if (tracking) scrub(e);
+    if (tracking?.id !== e.pointerId) return;
+    if (!content.hasPointerCapture(e.pointerId)) {
+      if (Math.hypot(e.clientX - tracking.x, e.clientY - tracking.y) < 6) return;
+      content.setPointerCapture(e.pointerId);
+    }
+    scrub(e);
   };
-  content.onpointerup = content.onpointercancel = () => (tracking = false);
+  content.onpointerup = content.onpointercancel = () => (tracking = null);
 }

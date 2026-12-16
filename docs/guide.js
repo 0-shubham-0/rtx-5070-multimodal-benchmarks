@@ -45,6 +45,45 @@ const guides = {
     first: "letters-i-indivisibility",
   },
 };
+function questionText(prompt) {
+  return prompt
+    .replace(/^.*?Answer: <(?:letter|integer)>'\.\s*\n\s*/, "")
+    .replace(/ At the end, write the final answer as an integer in the form 'Answer: <integer>'\.\s*$/, "")
+    .replace(/\s+Think briefly, then end with 'Answer: <answer>'\.\s*$/, "")
+    .trim();
+}
+
+function cleanPrompt(c, key) {
+  return formatPrompt(questionText(c.prompt), key);
+}
+
+function originalPrompt(prompt) {
+  if (questionText(prompt) === prompt.trim()) return "";
+  return `<details class="originalPrompt"><summary>Exact prompt sent to the model</summary><pre>${Bench.esc(prompt)}</pre></details>`;
+}
+
+function renderFormula(s) {
+  const display = s.startsWith("$$") || s.startsWith("\\[");
+  const edge = display || s.startsWith("\\(") ? 2 : 1;
+  const source = s.slice(edge, -edge);
+  // Preserve literal percentages and blanks in model-written equations.
+  const tex = source.replace(/(?<!\\)%/g, "\\%")
+    .replace(/\\text\{([ _]+)\}/g, (_, blanks) => "\\text{" + blanks.replaceAll("_", "\\_") + "}")
+    .replace(/\\quad\s*&\s*\((\d+)\)/g, "\\quad ($1)");
+  const rendered = katex.renderToString(tex, {
+    output: "mathml",
+    displayMode: display,
+    throwOnError: false,
+    strict: false,
+    trust: false,
+    maxSize: 10,
+  });
+  // Never invent missing operands in an incomplete recorded formula.
+  return rendered.includes("katex-error")
+    ? '<code class="formulaSource">' + Bench.esc(source) + '</code>'
+    : rendered;
+}
+
 function formatPrompt(prompt, key) {
   if (key !== "math-500") return Bench.esc(prompt);
   return prompt
@@ -54,13 +93,7 @@ function formatPrompt(prompt, key) {
     .map((s, i) => {
       if (i % 2 === 0) return Bench.esc(s);
       if (s.startsWith("[asy]")) return figure(s);
-      const display = s.startsWith("$$") || s.startsWith("\\[");
-      return katex.renderToString(display ? s.slice(2, -2) : s.slice(1, -1), {
-        output: "mathml",
-        displayMode: display,
-        throwOnError: false,
-        strict: false,
-      });
+      return renderFormula(s);
     })
     .join("");
 }
@@ -118,15 +151,17 @@ function launchGuide() {
     const c = cases[index],
       rows = attempts.get(c.id),
       passed = rows.filter((r) => r[3]);
-    const prompt = c.prompt
-      .replace(/^.*?Answer: <.*?>'\.\s*\n\s*/, "")
-      .replace(/ At the end, write the final answer.*$/, "")
-      .trim();
     $("#challenge").innerHTML =
       `<small>Try a question · ${esc(c.topic.replace("level", "Level ") || suite.title)}</small>
-    <div class="prompt">${formatPrompt(prompt, k)}</div>
+    <div class="prompt">${cleanPrompt(c, k)}</div>
     <details><summary>Reveal answer and results</summary><h3>Answer &nbsp; ${esc(c.expected)}</h3><p>${passed.length} of ${rows.length} builds got it right.</p>
-    <div class="attempts">${rows.map(([key, , answer, pass, sec]) => `<div><span>${esc(models.find((m) => m.key === key)?.label || key)}</span><b class="pass${pass}">${esc(answer || "Missing")} ${pass ? "✓" : "×"}</b><span>${sec.toFixed(2)}s</span></div>`).join("")}</div></details>
+    <div class="attempts">${rows.map(([key, , answer, pass, sec]) => {
+      const model = models.find(m => m.key === key);
+      const name = model
+        ? `<button data-id="${model.id}" aria-haspopup="dialog">${esc(model.label)} ↗</button>`
+        : `<span>${esc(key)}</span>`;
+      return `<div>${name}<b class="pass${pass}">${esc(answer || "Missing")} ${pass ? "✓" : "×"}</b><span>${sec.toFixed(2)}s</span></div>`;
+    }).join("")}</div></details>
     <div class="pages"><button id="prev" ${index ? "" : "disabled"}>← Previous</button>${index + 1} / ${cases.length}<button id="next" ${index + 1 === cases.length ? "disabled" : ""}>Next →</button></div>`;
     function go(step) {
       index += step;

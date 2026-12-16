@@ -12,6 +12,12 @@ GitHub Pages publishes the static files in `docs/` from main. After updating the
 
 `docs/weights.js` lists GGUF bytes by model and format from pinned Unsloth Hugging Face revisions. Sum all shards for each weight file, excluding projectors, draft models and auxiliary files. Count each quant format once. BF16 is the baseline except on gpt-oss, where the original expert weights already use MXFP4. Reference builds are never included in scoring.
 
+## Recorded replies
+
+The site loads `docs/replies.js` only on model profiles. Run `node site/check_replies.mjs` to check all recorded replies and prompt wrappers using the site's own formatter. The **Original text** disclosure and JSON download preserve the unformatted model output.
+
+To regenerate the archive with PyYAML and the original Hearth data, run `python site/import_profiles.py PATH_TO_QA_SUITES PATH_TO_EVALS_SQLITE`. The importer opens SQLite read-only and checks the model digest, question ID, score and timing against the three CSV suites. It also imports complete no-tool BIG-Bench Hard and hard letter-counting runs. These additional results stay separate from the main rankings.
+
 ## Adding media
 
 Run `python site/build_data.py` after editing `site/media.json`. Populate the appropriate task array (`generate`, `edit`, `audio`, or `video`) with records shaped like the example below. Store files in `docs/media/` using letters, digits, hyphens and underscores in file names. Use PNG, JPG, WebP, AVIF, MP3, WAV, OGG, MP4 or WebM. Omit `input` for tasks without a source image.

@@ -35,6 +35,7 @@ async function media(req, res, file) {
     .pipe(res);
 }
 const types = {
+  svg: "image/svg+xml",
   woff2: "font/woff2",
   js: "text/javascript",
   css: "text/css",
@@ -52,7 +53,7 @@ http
       )
         return await media(req, res, file);
       if (
-        !/^\/(?:[a-z]+\.(?:js|css|html)|fonts\/[a-z0-9-]+\.woff2)$/.test(file)
+        !/^\/(?:[a-z]+\.(?:js|css|html|svg)|fonts\/[a-z0-9-]+\.woff2)$/.test(file)
       )
         return res.writeHead(404).end();
       const body = await readFile(new URL("../docs" + file, import.meta.url));

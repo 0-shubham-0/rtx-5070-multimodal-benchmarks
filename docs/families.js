@@ -70,7 +70,7 @@ function tree(list) {
   const minimum = Math.min(...sizes);
   const maximum = Math.max(...sizes);
   const range =
-    minimum === maximum ? gb(maximum) : `${gb(minimum)} to ${gb(maximum)}`;
+    minimum === maximum ? gb(maximum) : `${minimum.toFixed(2)}–${gb(maximum)}`;
   const names = families
     .map((name) => {
       const count = list.filter((d) => d.family === name).length;
@@ -88,7 +88,7 @@ function tree(list) {
       "Model families",
       `Each family branches into versions and sizes. ${term("Quantization", "quant")} shrinks the download by using fewer bits for model ${term("weights", "weights")}.`,
     ) +
-    `<div class="weightTools"><label><input type="checkbox" role="switch" id="references" ${includeReferences ? "checked" : ""}><span></span>Show untested builds</label><span>${rows.length ? `<span class="groupScale">Download sizes scaled within each model size</span><span class="familyScale"><span class="weightKey">Download size · ${range}</span> · ${term("Accuracy", "overall")} at right</span>` : ""}</span></div>` +
+    `<div class="weightTools"><label><input type="checkbox" role="switch" id="references" ${includeReferences ? "checked" : ""}><span></span>Show untested builds</label><span>${rows.length ? `<span class="groupScale">Download sizes scaled within each model size</span><span class="familyScale"><span class="weightKey"><span>Download size · ${range}</span></span><span>· ${term("Accuracy", "overall")} (%)</span></span>` : ""}</span></div>` +
     (!list.length
       ? empty
       : `<div class="tree"><div class="roots">${names}</div><div class="branches">
