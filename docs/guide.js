@@ -40,7 +40,7 @@ const guides = {
     scoring:
       "The final integer must match the count. Only three builds took this test, so it stays separate from the tier grades.",
     source: "Original questions in this repository",
-    link: "https://github.com/0-shubham-0/rtx-5070-llm-benchmarks/blob/main/letters/cases.csv",
+    link: "https://github.com/0-shubham-0/rtx-5070-multimodal-benchmarks/blob/main/letters/cases.csv",
     credit: "The benchmark authors wrote the prompts and answer keys.",
     first: "letters-i-indivisibility",
   },

@@ -1,6 +1,6 @@
 const { B, summary, suites, esc } = Bench;
 const $ = (s) => document.querySelector(s);
-const repo = "https://github.com/0-shubham-0/rtx-5070-llm-benchmarks";
+const repo = "https://github.com/0-shubham-0/rtx-5070-multimodal-benchmarks";
 const tests = Object.fromEntries(
   suites.map((k) => [k, new Map(summary(k).map((d) => [d.model, d]))]),
 );

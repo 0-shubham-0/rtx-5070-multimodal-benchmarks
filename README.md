@@ -1,8 +1,20 @@
-# Local language models on an RTX 5070 12 GB
+# RTX 5070 multimodal benchmarks
 
-[Explore The Local Index](https://0-shubham-0.github.io/rtx-5070-llm-benchmarks/) · [Roadmap](TODO.md)
+[Explore The Local Index](https://0-shubham-0.github.io/rtx-5070-multimodal-benchmarks/) · [Text results](#text-results) · [Memory and load time](#memory-and-load-time) · [Reproduce a run](reproduce/README.md) · [Roadmap](TODO.md)
 
-How accurate and how fast are popular local models on one 12 GB consumer GPU? This repository publishes every scored answer behind three small tests, so you can check each number, rescore it yourself, or run the same questions on your own PC.
+Which AI models run well on an **RTX 5070 with 12 GB of VRAM**? I test local models on one Windows PC to compare output quality, speed and memory use across text, images, video and audio. Each task has its own criteria, so you can pick a model for the work you actually do.
+
+| Task | What I compare | Published results |
+|---|---|---|
+| Text | Accuracy, response time and memory use | [16 builds, 1,726 scored answers](#text-results) |
+| Image generation | How closely images match the prompt, composition and detail | Pending |
+| Image editing | Whether edits follow instructions and preserve the subject | Pending |
+| Video | Motion and consistency across frames | Pending |
+| Audio | Pronunciation, pacing and audible artifacts | Pending |
+
+## Published text benchmarks
+
+On the MMLU-Pro sample, Qwen 3.6 35B answered 47 of 60 questions correctly at a median of 4.15 seconds per answer. Gemma 4 E4B got 41 right in 0.70 seconds per answer. [Compare the full results](#mmlu-pro-sample) or open a test folder below to inspect individual prompts, answer keys and model answers.
 
 | Test | Questions | Builds | What it measures |
 |---|---:|---:|---|
@@ -31,7 +43,7 @@ python benchmark.py --suite math-500 --model gemma4:e4b --output my-math.csv --l
 
 Drop `--limit` for the full test. The suites are `letters`, `mmlu-pro` and `math-500`. Your CSV has the same columns as the published `results.csv`, so you can compare row by row. [reproduce/README.md](reproduce/README.md) has the exact settings.
 
-## Results
+## Text results
 
 Each table is sorted by accuracy within its own test. They are not a combined ranking. **Median seconds** is the time from sending the question to the last token of the answer, including any reasoning the model wrote first. **Cut off** counts answers that never arrived because the model spent the whole 4,096-token output limit thinking. They count as wrong.
 

@@ -12,7 +12,7 @@ Planned additions, roughly in order. Contributions and reruns on other GPUs are 
 
 ## Website
 
-- [x] Build [The Local Index](https://0-shubham-0.github.io/rtx-5070-llm-benchmarks/) from the benchmark CSVs with rankings, families, remix comparisons, interactive charts and scored answers.
+- [x] Build [The Local Index](https://0-shubham-0.github.io/rtx-5070-multimodal-benchmarks/) from the benchmark CSVs with rankings, families, remix comparisons, interactive charts and scored answers.
 - [ ] Show system RAM use alongside VRAM, add filters for size and thinking mode, and include a command for rerunning each build.
 - [ ] Rebuild the site automatically when the CSVs change, and check every chart against `python benchmark.py`.
 
