@@ -221,7 +221,7 @@ select,
 }
 .search,
 select,
-.heading > button,
+.heading > button:not(.action),
 .legend button,
 .pages button {
   background: var(--panel);

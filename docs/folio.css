@@ -674,14 +674,22 @@
 }
 @media (max-width: 700px) {
   .folio .size .weightRow {
-    grid-template-columns: minmax(0, 1fr) 77px 12px;
-    gap: 4px;
+    grid-template-columns: minmax(0, 1fr) 66px 11px;
+    gap: 2px 4px;
     font-size: 12px;
-    padding: 8px 4px;
+    line-height: 16px;
+    padding: 5px 4px;
+    margin-bottom: 1px;
+    min-height: 44px;
+  }
+  .weightRow span:first-child i {
+    display: inline;
+    margin-left: 3px;
+    font-size: 11px;
   }
   /* Align the bar with the name and GB value, independent of wrapped details. */
   .weightRow::before {
-    inset-block: 4px auto;
+    inset-block: 1px auto;
     height: 23px;
   }
   .weightRow span:first-child,
@@ -716,7 +724,14 @@
     grid-row: 1;
   }
   .folio .size {
-    grid-template-columns: 43px minmax(0, 1fr);
+    grid-template-columns: 37px minmax(0, 1fr);
+    padding-top: 8px;
+  }
+  .folio .size::before {
+    top: 18px;
+  }
+  .quantMore summary {
+    margin-bottom: 3px;
   }
   .future {
     gap: 8px;
@@ -759,6 +774,10 @@
   color: var(--accent);
 }
 @media (hover: hover) {
+  #compare .heading [data-random]:hover,
+  #family .weightRow:hover {
+    filter: none;
+  }
   .weightRow:not(.reference):hover::before {
     background: color-mix(in srgb, var(--accent) 24%, transparent);
   }
