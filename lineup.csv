@@ -34,7 +34,6 @@ image,Stable Diffusion 3.5 Medium,,Stability AI,,considering,,,,https://huggingf
 video,Wan 2.2 I2V A14B,Q4_K_M,Alibaba,19.30,queued,Image to video. Two models that take turns.,,,https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF,
 video,LightWan 2.2 I2V A14B,NVFP4,lightx2v,16.76,queued,A 4-step version of Wan 2.2.,,,https://huggingface.co/lightx2v/LightWan2.2-A14B,
 video,HunyuanVideo 1.5 I2V 480p,fp8,Tencent,8.34,queued,The smallest video model here.,,,https://huggingface.co/Comfy-Org/Hunyuan-Video-1.5,
-video,Wan 2.2 Rapid Mega v12.2,all-in-one,Phr00t,23.28,queued,,,1,https://huggingface.co/Phr00t/WAN2.2-14B-Rapid-AllInOne,
 video,MiniMax H3,W6A8,MiniMax,35.09,considering,Video with sound. Licence and memory fit need checking first.,,,https://huggingface.co/Comfy-Org/MiniMax-H3,
 video,FastH3,8 steps,FastVideo,,considering,A faster MiniMax H3.,,,https://huggingface.co/FastVideo/FastVideo-FastH3-Trim-Comfy,
 lora,Qwen-Image-2.1 Turbo,8 steps,for Qwen-Image-2.1,0.91,published,Speed-up. Two schedules compared.,,,https://huggingface.co/Comfy-Org/Qwen-Image-2.1,?examples=generate
