@@ -1,0 +1,241 @@
+id,topic,prompt,expected
+mbppplus-6,Basic programming,"Write a python function to check whether the two numbers differ at one bit position only or not.
+Write it as a Python function. Your code must pass this test:
+
+assert differ_At_One_Bit_Pos(13,9) == True
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-62,Basic programming,"Write a python function to find smallest number in a list.
+Write it as a Python function. Your code must pass this test:
+
+assert smallest_num([10, 20, 1, 45, 99]) == 1
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-68,Basic programming,"Write a python function to check whether the given array is monotonic or not.
+Write it as a Python function. Your code must pass this test:
+
+assert is_Monotonic([6, 5, 4, 4]) == True
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-75,Basic programming,"Write a function to find tuples which have all elements divisible by k from the given list of tuples.
+Write it as a Python function. Your code must pass this test:
+
+assert find_tuples([(6, 24, 12), (7, 9, 6), (12, 18, 21)], 6) == [(6, 24, 12)]
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-88,Basic programming,"Write a function to get the frequency of all the elements in a list, returned as a dictionary.
+Write it as a Python function. Your code must pass this test:
+
+assert freq_count([10,10,10,10,20,20,20,20,40,40,50,50,30])==({10: 4, 20: 4, 40: 2, 50: 2, 30: 1})
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-99,Basic programming,"Write a function to convert the given decimal number to its binary equivalent, represented as a string with no leading zeros.
+Write it as a Python function. Your code must pass this test:
+
+assert decimal_to_binary(8) == '1000'
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-103,Basic programming,"Write a function to find the Eulerian number a(n, m).
+Write it as a Python function. Your code must pass this test:
+
+assert eulerian_num(3, 1) == 4
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-120,Basic programming,"Write a function to find the maximum absolute product between numbers in pairs of tuples within a given list.
+Write it as a Python function. Your code must pass this test:
+
+assert max_product_tuple([(2, 7), (2, 6), (1, 8), (4, 9)] )==36
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-125,Basic programming,"Write a function to find the maximum difference between the number of 0s and number of 1s in any sub-string of the given binary string.
+Write it as a Python function. Your code must pass this test:
+
+assert find_length(""11000010001"") == 6
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-137,Basic programming,"Write a function to find the ratio of zeroes to non-zeroes in an array of integers.
+Write it as a Python function. Your code must pass this test:
+
+assert math.isclose(zero_count([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8]), 0.181818, rel_tol=0.001)
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-145,Basic programming,"Write a python function to find the maximum difference between any two elements in a given array.
+Write it as a Python function. Your code must pass this test:
+
+assert max_Abs_Diff((2,1,5,3)) == 4
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-171,Basic programming,"Write a function to find the perimeter of a regular pentagon from the length of its sides.
+Write it as a Python function. Your code must pass this test:
+
+assert perimeter_pentagon(5) == 25
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-233,Basic programming,"Write a function to find the lateral surface area of a cylinder.
+Write it as a Python function. Your code must pass this test:
+
+assert math.isclose(lateralsuface_cylinder(10,5), 314.15000000000003, rel_tol=0.001)
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-247,Basic programming,"Write a function to find the length of the longest palindromic subsequence in the given string.
+Write it as a Python function. Your code must pass this test:
+
+assert lps(""TENS FOR TENS"") == 5
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-257,Basic programming,"Write a function that takes in two numbers and returns a tuple with the second number and then the first number.
+Write it as a Python function. Your code must pass this test:
+
+assert swap_numbers(10,20)==(20,10)
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-274,Basic programming,"Write a python function that takes in a positive integer n and finds the sum of even index binomial coefficients.
+Write it as a Python function. Your code must pass this test:
+
+assert even_binomial_Coeff_Sum(4) == 8
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-290,Basic programming,"Write a function to find the list of maximum length in a list of lists.
+Write it as a Python function. Your code must pass this test:
+
+assert max_length([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==(3, [13, 15, 17])
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-395,Basic programming,"Write a python function to find the first non-repeated character in a given string.
+Write it as a Python function. Your code must pass this test:
+
+assert first_non_repeating_character(""abcabc"") == None
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-398,Basic programming,"Write a function to compute the sum of digits of each number of a given list.
+Write it as a Python function. Your code must pass this test:
+
+assert sum_of_digits([10,2,56])==14
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-427,Basic programming,"Write a function to convert a date of yyyy-mm-dd format to dd-mm-yyyy format.
+Write it as a Python function. Your code must pass this test:
+
+assert change_date_format(""2026-01-02"") == '02-01-2026'
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-430,Basic programming,"Write a function to find the directrix of a parabola.
+Write it as a Python function. Your code must pass this test:
+
+assert parabola_directrix(5,3,2)==-198
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-433,Basic programming,"Write a function to check whether the entered number is greater than the elements of the given array.
+Write it as a Python function. Your code must pass this test:
+
+assert check_greater([1, 2, 3, 4, 5], 4) == False
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-459,Basic programming,"Write a function to remove uppercase substrings from a given string.
+Write it as a Python function. Your code must pass this test:
+
+assert remove_uppercase('cAstyoUrFavoRitETVshoWs') == 'cstyoravoitshos'
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-460,Basic programming,"Write a python function to get the first element of each sublist.
+Write it as a Python function. Your code must pass this test:
+
+assert Extract([[1, 2], [3, 4, 5], [6, 7, 8, 9]]) == [1, 3, 6]
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-554,Basic programming,"Write a python function which takes a list of integers and only returns the odd ones.
+Write it as a Python function. Your code must pass this test:
+
+assert Split([1,2,3,4,5,6]) == [1,3,5]
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-560,Basic programming,"Write a function to find the union of the elements of two given tuples and output them in sorted order.
+Write it as a Python function. Your code must pass this test:
+
+assert union_elements((3, 4, 5, 6),(5, 7, 4, 10) ) == (3, 4, 5, 6, 7, 10)
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-587,Basic programming,"Write a function to convert a list to a tuple.
+Write it as a Python function. Your code must pass this test:
+
+assert list_tuple([5, 10, 7, 4, 15, 3])==(5, 10, 7, 4, 15, 3)
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-589,Basic programming,"Write a function to find perfect squares between two given numbers.
+Write it as a Python function. Your code must pass this test:
+
+assert perfect_squares(1,30)==[1, 4, 9, 16, 25]
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-618,Basic programming,"Write a function to divide two lists element wise.
+Write it as a Python function. Your code must pass this test:
+
+assert div_list([4,5,6],[1, 2, 3])==[4.0,2.5,2.0]
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-644,Basic programming,"Write a python function to reverse an array upto a given position.
+Write it as a Python function. Your code must pass this test:
+
+assert reverse_Array_Upto_K([1, 2, 3, 4, 5, 6],4) == [4, 3, 2, 1, 5, 6]
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-726,Basic programming,"Write a function that takes as input a tuple of numbers (t_1,...,t_{N+1}) and returns a tuple of length N where the i-th element of the tuple is equal to t_i * t_{i+1}.
+Write it as a Python function. Your code must pass this test:
+
+assert multiply_elements((1, 5, 7, 8, 10)) == (5, 35, 56, 80)
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-732,Basic programming,"Write a function to replace all occurrences of spaces, commas, or dots with a colon.
+Write it as a Python function. Your code must pass this test:
+
+assert replace_specialchar('Python language, Programming language.')==('Python:language::Programming:language:')
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-734,Basic programming,"Write a python function to find sum of products of all possible sublists of a given list. https://www.geeksforgeeks.org/sum-of-products-of-all-possible-subarrays/
+Write it as a Python function. Your code must pass this test:
+
+assert sum_Of_Subarray_Prod([1,2,3]) == 20
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-770,Basic programming,"Write a python function to find the sum of fourth power of first n odd natural numbers.
+Write it as a Python function. Your code must pass this test:
+
+assert odd_num_sum(2) == 82
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-771,Basic programming,"Write a function to check if the given expression is balanced or not. https://www.geeksforgeeks.org/check-for-balanced-parentheses-in-an-expression/
+Write it as a Python function. Your code must pass this test:
+
+assert check_expression(""{()}[{}]"") == True
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-780,Basic programming,"Write a function to find the combinations of sums with tuples in the given tuple list. https://www.geeksforgeeks.org/python-combinations-of-sum-with-tuples-in-tuple-list/
+Write it as a Python function. Your code must pass this test:
+
+assert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-787,Basic programming,"Write a function that matches a string that has an a followed by three 'b'.
+Write it as a Python function. Your code must pass this test:
+
+assert not text_match_three(""ac"")
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-790,Basic programming,"Write a python function to check whether every even index contains even numbers of a given list.
+Write it as a Python function. Your code must pass this test:
+
+assert even_position([3,2,1]) == False
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-803,Basic programming,"Write a function to check whether the given number is a perfect square or not. https://www.geeksforgeeks.org/check-if-given-number-is-perfect-square-in-cpp/
+Write it as a Python function. Your code must pass this test:
+
+assert not is_perfect_square(10)
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass
+mbppplus-804,Basic programming,"Write a function to check whether the product of numbers in a list is even or not.
+Write it as a Python function. Your code must pass this test:
+
+assert is_product_even([1,2,3])
+
+Reply with the complete code, including imports, in a single ```python code block. Do not include tests.",Tests pass

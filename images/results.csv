@@ -1,0 +1,225 @@
+configuration,set,prompt_id,seed,seconds,warm,peak_vram_mib,checks_passed,checks,text_read,text_similarity
+25 steps,image-scenes,count-fruit,42,18.45,0,10929,4,5,,
+25 steps,image-scenes,count-fruit,7,13.02,1,10729,4,5,,
+"Turbo, 8 steps",image-scenes,count-fruit,42,7.02,0,11155,4,5,,
+"Turbo, 8 steps",image-scenes,count-fruit,7,5.01,1,10987,4,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,count-fruit,42,7.02,0,11091,4,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,count-fruit,7,5.02,1,10987,4,5,,
+"Lightning v2, 4 steps",image-scenes,count-fruit,42,5.0,0,11187,4,5,,
+"Lightning v2, 4 steps",image-scenes,count-fruit,7,3.02,1,10987,4,5,,
+25 steps,image-scenes,stacked-books,42,14.03,1,10985,5,5,,
+25 steps,image-scenes,stacked-books,7,13.02,1,10409,5,5,,
+"Turbo, 8 steps",image-scenes,stacked-books,42,7.02,1,11091,5,5,,
+"Turbo, 8 steps",image-scenes,stacked-books,7,5.02,1,10987,4,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,stacked-books,42,7.02,1,11091,5,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,stacked-books,7,5.01,1,10987,5,5,,
+"Lightning v2, 4 steps",image-scenes,stacked-books,42,5.01,1,11123,5,5,,
+"Lightning v2, 4 steps",image-scenes,stacked-books,7,3.01,1,10987,4,5,,
+25 steps,image-scenes,glass-window,42,14.03,1,11049,4,4,,
+25 steps,image-scenes,glass-window,7,13.01,1,10985,4,4,,
+"Turbo, 8 steps",image-scenes,glass-window,42,7.01,1,11091,4,4,,
+"Turbo, 8 steps",image-scenes,glass-window,7,5.01,1,10987,4,4,,
+"Turbo, 8 steps, official sigmas",image-scenes,glass-window,42,7.02,1,11091,4,4,,
+"Turbo, 8 steps, official sigmas",image-scenes,glass-window,7,5.01,1,10987,4,4,,
+"Lightning v2, 4 steps",image-scenes,glass-window,42,5.01,1,11123,4,4,,
+"Lightning v2, 4 steps",image-scenes,glass-window,7,3.02,1,10987,4,4,,
+25 steps,image-scenes,market-crowd,42,14.01,1,10985,5,5,,
+25 steps,image-scenes,market-crowd,7,13.03,1,10409,5,5,,
+"Turbo, 8 steps",image-scenes,market-crowd,42,7.02,1,11091,5,5,,
+"Turbo, 8 steps",image-scenes,market-crowd,7,5.02,1,10987,5,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,market-crowd,42,7.02,1,11091,5,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,market-crowd,7,5.03,1,10987,5,5,,
+"Lightning v2, 4 steps",image-scenes,market-crowd,42,5.01,1,11123,5,5,,
+"Lightning v2, 4 steps",image-scenes,market-crowd,7,3.02,1,10987,5,5,,
+25 steps,image-scenes,aerial-coast,42,14.05,1,11081,4,5,,
+25 steps,image-scenes,aerial-coast,7,12.24,1,10985,4,5,,
+"Turbo, 8 steps",image-scenes,aerial-coast,42,7.01,1,11123,4,5,,
+"Turbo, 8 steps",image-scenes,aerial-coast,7,5.02,1,10987,4,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,aerial-coast,42,7.03,1,11123,4,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,aerial-coast,7,5.02,1,10987,4,5,,
+"Lightning v2, 4 steps",image-scenes,aerial-coast,42,5.03,1,11123,4,5,,
+"Lightning v2, 4 steps",image-scenes,aerial-coast,7,3.01,1,10987,4,5,,
+25 steps,image-scenes,macro-ladybug,42,14.24,1,10985,5,5,,
+25 steps,image-scenes,macro-ladybug,7,13.02,1,10601,5,5,,
+"Turbo, 8 steps",image-scenes,macro-ladybug,42,7.01,1,11091,5,5,,
+"Turbo, 8 steps",image-scenes,macro-ladybug,7,5.0,1,10987,5,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,macro-ladybug,42,7.02,1,11155,5,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,macro-ladybug,7,5.01,1,10987,5,5,,
+"Lightning v2, 4 steps",image-scenes,macro-ladybug,42,5.01,1,11123,5,5,,
+"Lightning v2, 4 steps",image-scenes,macro-ladybug,7,3.0,1,10987,5,5,,
+25 steps,image-scenes,library-tall,42,14.03,1,10985,5,5,,
+25 steps,image-scenes,library-tall,7,12.22,1,10985,5,5,,
+"Turbo, 8 steps",image-scenes,library-tall,42,7.03,1,11123,5,5,,
+"Turbo, 8 steps",image-scenes,library-tall,7,5.01,1,10987,5,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,library-tall,42,7.03,1,11123,5,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,library-tall,7,5.02,1,10987,5,5,,
+"Lightning v2, 4 steps",image-scenes,library-tall,42,5.01,1,11123,5,5,,
+"Lightning v2, 4 steps",image-scenes,library-tall,7,3.02,1,10987,5,5,,
+25 steps,image-scenes,chef-waiter,42,14.03,1,11049,5,5,,
+25 steps,image-scenes,chef-waiter,7,13.01,1,10985,5,5,,
+"Turbo, 8 steps",image-scenes,chef-waiter,42,7.02,1,11091,5,5,,
+"Turbo, 8 steps",image-scenes,chef-waiter,7,5.02,1,10987,5,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,chef-waiter,42,7.01,1,11091,5,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,chef-waiter,7,5.01,1,10987,5,5,,
+"Lightning v2, 4 steps",image-scenes,chef-waiter,42,5.0,1,11123,5,5,,
+"Lightning v2, 4 steps",image-scenes,chef-waiter,7,3.02,1,10987,5,5,,
+25 steps,image-scenes,surfer-wave,42,14.05,1,11049,4,4,,
+25 steps,image-scenes,surfer-wave,7,13.03,1,10985,4,4,,
+"Turbo, 8 steps",image-scenes,surfer-wave,42,7.01,1,11091,4,4,,
+"Turbo, 8 steps",image-scenes,surfer-wave,7,5.01,1,10987,4,4,,
+"Turbo, 8 steps, official sigmas",image-scenes,surfer-wave,42,7.03,1,11091,4,4,,
+"Turbo, 8 steps, official sigmas",image-scenes,surfer-wave,7,5.02,1,10987,4,4,,
+"Lightning v2, 4 steps",image-scenes,surfer-wave,42,5.01,1,11123,4,4,,
+"Lightning v2, 4 steps",image-scenes,surfer-wave,7,3.02,1,10987,4,4,,
+25 steps,image-scenes,campfire-stars,42,14.03,1,10985,5,5,,
+25 steps,image-scenes,campfire-stars,7,13.03,1,10097,5,5,,
+"Turbo, 8 steps",image-scenes,campfire-stars,42,7.03,1,11091,5,5,,
+"Turbo, 8 steps",image-scenes,campfire-stars,7,5.01,1,10987,4,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,campfire-stars,42,7.02,1,11091,5,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,campfire-stars,7,5.02,1,10987,5,5,,
+"Lightning v2, 4 steps",image-scenes,campfire-stars,42,5.01,1,11123,5,5,,
+"Lightning v2, 4 steps",image-scenes,campfire-stars,7,3.02,1,10987,5,5,,
+25 steps,image-scenes,giraffe-library,42,14.03,1,11049,4,4,,
+25 steps,image-scenes,giraffe-library,7,13.03,1,10985,4,4,,
+"Turbo, 8 steps",image-scenes,giraffe-library,42,7.02,1,11091,4,4,,
+"Turbo, 8 steps",image-scenes,giraffe-library,7,5.03,1,10987,4,4,,
+"Turbo, 8 steps, official sigmas",image-scenes,giraffe-library,42,7.02,1,11091,4,4,,
+"Turbo, 8 steps, official sigmas",image-scenes,giraffe-library,7,5.01,1,10987,4,4,,
+"Lightning v2, 4 steps",image-scenes,giraffe-library,42,5.02,1,11123,4,4,,
+"Lightning v2, 4 steps",image-scenes,giraffe-library,7,3.01,1,10987,4,4,,
+25 steps,image-scenes,breakfast-flatlay,42,14.03,1,10985,4,5,,
+25 steps,image-scenes,breakfast-flatlay,7,13.03,1,10377,4,5,,
+"Turbo, 8 steps",image-scenes,breakfast-flatlay,42,7.01,1,11091,4,5,,
+"Turbo, 8 steps",image-scenes,breakfast-flatlay,7,5.02,1,10987,5,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,breakfast-flatlay,42,7.01,1,11091,4,5,,
+"Turbo, 8 steps, official sigmas",image-scenes,breakfast-flatlay,7,5.02,1,10987,4,5,,
+"Lightning v2, 4 steps",image-scenes,breakfast-flatlay,42,5.03,1,11123,5,5,,
+"Lightning v2, 4 steps",image-scenes,breakfast-flatlay,7,3.0,1,10987,5,5,,
+25 steps,image-general,fox-snow,42,15.03,0,11051,5,5,,
+25 steps,image-general,fox-snow,7,13.01,1,10987,5,5,,
+"Turbo, 8 steps",image-general,fox-snow,42,7.03,0,11155,5,5,,
+"Turbo, 8 steps",image-general,fox-snow,7,5.03,1,10987,5,5,,
+"Turbo, 8 steps, official sigmas",image-general,fox-snow,42,7.03,0,11091,5,5,,
+"Turbo, 8 steps, official sigmas",image-general,fox-snow,7,5.01,1,10987,5,5,,
+"Lightning v2, 4 steps",image-general,fox-snow,42,5.01,0,11187,5,5,,
+"Lightning v2, 4 steps",image-general,fox-snow,7,3.0,1,10987,5,5,,
+25 steps,image-general,kitchen-counting,42,14.03,1,10987,5,5,,
+25 steps,image-general,kitchen-counting,7,13.03,1,10987,5,5,,
+"Turbo, 8 steps",image-general,kitchen-counting,42,7.02,1,11091,5,5,,
+"Turbo, 8 steps",image-general,kitchen-counting,7,5.01,1,10987,5,5,,
+"Turbo, 8 steps, official sigmas",image-general,kitchen-counting,42,7.03,1,11091,5,5,,
+"Turbo, 8 steps, official sigmas",image-general,kitchen-counting,7,5.02,1,10987,5,5,,
+"Lightning v2, 4 steps",image-general,kitchen-counting,42,5.02,1,11123,5,5,,
+"Lightning v2, 4 steps",image-general,kitchen-counting,7,3.02,1,10987,5,5,,
+25 steps,image-general,cyclist-rain,42,14.03,1,10987,5,5,,
+25 steps,image-general,cyclist-rain,7,13.03,1,10987,5,5,,
+"Turbo, 8 steps",image-general,cyclist-rain,42,7.02,1,11091,5,5,,
+"Turbo, 8 steps",image-general,cyclist-rain,7,5.01,1,10987,5,5,,
+"Turbo, 8 steps, official sigmas",image-general,cyclist-rain,42,7.01,1,11091,5,5,,
+"Turbo, 8 steps, official sigmas",image-general,cyclist-rain,7,5.03,1,10987,5,5,,
+"Lightning v2, 4 steps",image-general,cyclist-rain,42,5.02,1,11187,5,5,,
+"Lightning v2, 4 steps",image-general,cyclist-rain,7,3.01,1,10987,5,5,,
+25 steps,image-general,spatial-left-right,42,14.03,1,11019,5,5,,
+25 steps,image-general,spatial-left-right,7,13.03,1,10099,5,5,,
+"Turbo, 8 steps",image-general,spatial-left-right,42,7.03,1,11091,5,5,,
+"Turbo, 8 steps",image-general,spatial-left-right,7,5.01,1,10987,5,5,,
+"Turbo, 8 steps, official sigmas",image-general,spatial-left-right,42,7.02,1,11091,5,5,,
+"Turbo, 8 steps, official sigmas",image-general,spatial-left-right,7,5.01,1,10987,5,5,,
+"Lightning v2, 4 steps",image-general,spatial-left-right,42,5.02,1,11123,5,5,,
+"Lightning v2, 4 steps",image-general,spatial-left-right,7,3.02,1,10987,5,5,,
+25 steps,image-general,portrait-hands,42,14.03,1,11051,5,5,,
+25 steps,image-general,portrait-hands,7,13.03,1,10067,5,5,,
+"Turbo, 8 steps",image-general,portrait-hands,42,7.03,1,11091,5,5,,
+"Turbo, 8 steps",image-general,portrait-hands,7,5.02,1,10987,5,5,,
+"Turbo, 8 steps, official sigmas",image-general,portrait-hands,42,7.01,1,11091,5,5,,
+"Turbo, 8 steps, official sigmas",image-general,portrait-hands,7,5.02,1,10987,5,5,,
+"Lightning v2, 4 steps",image-general,portrait-hands,42,5.01,1,11123,5,5,,
+"Lightning v2, 4 steps",image-general,portrait-hands,7,3.02,1,10987,5,5,,
+25 steps,image-text,sign-hearth,42,15.03,0,10987,3,3,HEARTH,1.0
+25 steps,image-text,sign-hearth,7,13.03,1,10067,3,3,HEARTH,1.0
+"Turbo, 8 steps",image-text,sign-hearth,42,7.01,0,11155,3,3,HEARTH,1.0
+"Turbo, 8 steps",image-text,sign-hearth,7,5.03,1,10987,3,3,HEARTH,1.0
+"Turbo, 8 steps, official sigmas",image-text,sign-hearth,42,7.02,0,11091,3,3,HEARTH,1.0
+"Turbo, 8 steps, official sigmas",image-text,sign-hearth,7,5.02,1,10987,3,3,HEARTH,1.0
+"Lightning v2, 4 steps",image-text,sign-hearth,42,5.02,0,11187,3,3,HEARTH,1.0
+"Lightning v2, 4 steps",image-text,sign-hearth,7,3.0,1,10987,3,3,HEARTH,1.0
+25 steps,image-text,poster-two-lines,42,14.03,1,10987,3,3,NIGHT SHIFT LIVE 2027,1.0
+25 steps,image-text,poster-two-lines,7,13.03,1,10987,3,3,NIGHT SHIFT LIVE 2027,1.0
+"Turbo, 8 steps",image-text,poster-two-lines,42,6.02,1,11091,3,3,NIGHT SHIFT LIVE 2027,1.0
+"Turbo, 8 steps",image-text,poster-two-lines,7,5.02,1,10987,3,3,NIGHT SHIFT LIVE 2027,1.0
+"Turbo, 8 steps, official sigmas",image-text,poster-two-lines,42,6.02,1,11091,3,3,NIGHT SHIFT LIVE 2027,1.0
+"Turbo, 8 steps, official sigmas",image-text,poster-two-lines,7,5.02,1,10987,3,3,NIGHT SHIFT LIVE 2027,1.0
+"Lightning v2, 4 steps",image-text,poster-two-lines,42,5.02,1,11123,3,3,NIGHT SHIFT LIVE 2027,1.0
+"Lightning v2, 4 steps",image-text,poster-two-lines,7,3.02,1,10987,3,3,NIGHT SHIFT LIVE 2027,1.0
+25 steps,image-text,shop-front,42,14.03,1,10987,3,3,BLUE OVEN,1.0
+25 steps,image-text,shop-front,7,13.03,1,10099,3,3,BLUE OVEN,1.0
+"Turbo, 8 steps",image-text,shop-front,42,7.03,1,11091,3,3,BLUE OVEN,1.0
+"Turbo, 8 steps",image-text,shop-front,7,5.02,1,10987,3,3,BLUE OVEN,1.0
+"Turbo, 8 steps, official sigmas",image-text,shop-front,42,7.01,1,11091,3,3,BLUE OVEN,1.0
+"Turbo, 8 steps, official sigmas",image-text,shop-front,7,5.02,1,10987,3,3,BLUE OVEN,1.0
+"Lightning v2, 4 steps",image-text,shop-front,42,5.02,1,11123,3,3,LE ON,0.714
+"Lightning v2, 4 steps",image-text,shop-front,7,3.02,1,10987,3,3,BLUE OVEN,1.0
+25 steps,image-text,label-jar,42,14.03,1,10987,3,3,WILD HONEY 250g,1.0
+25 steps,image-text,label-jar,7,13.03,1,10219,3,3,WILD HONEY 250g,1.0
+"Turbo, 8 steps",image-text,label-jar,42,7.02,1,11091,3,3,WILD HONEY 250g,1.0
+"Turbo, 8 steps",image-text,label-jar,7,5.03,1,10987,3,3,WILD HONEY 250g,1.0
+"Turbo, 8 steps, official sigmas",image-text,label-jar,42,7.02,1,11091,3,3,WILD HONEY 250g,1.0
+"Turbo, 8 steps, official sigmas",image-text,label-jar,7,5.01,1,10987,3,3,WILD HONEY 250g,1.0
+"Lightning v2, 4 steps",image-text,label-jar,42,5.03,1,11123,3,3,WILD HONEY 250g,1.0
+"Lightning v2, 4 steps",image-text,label-jar,7,3.02,1,10987,3,3,WILD HONEY 250g,1.0
+25 steps,image-text-hard,chalk-menu,42,14.05,0,11019,3,3,COFFEE 3.50 TEA 2.80 CAKE 4.20,1.0
+25 steps,image-text-hard,chalk-menu,7,13.03,1,10987,3,3,COFFEE 3.50 TEA 2.80 CAKE 4.20,1.0
+"Turbo, 8 steps",image-text-hard,chalk-menu,42,7.03,0,11155,3,3,COFFEE 3.50 TEA 2.80 CAKE 4.20,1.0
+"Turbo, 8 steps",image-text-hard,chalk-menu,7,5.02,1,10987,3,3,COFFEE 3.50 TEA 2.80 CAKE 4.20,1.0
+"Turbo, 8 steps, official sigmas",image-text-hard,chalk-menu,42,7.01,0,11091,3,3,COFFEE 3.50 TEA 2.80 CAKE 4.20,1.0
+"Turbo, 8 steps, official sigmas",image-text-hard,chalk-menu,7,5.03,1,10987,3,3,COFFEE 3.50 TEA 2.80 CAKE 4.20,1.0
+"Lightning v2, 4 steps",image-text-hard,chalk-menu,42,5.03,0,11155,3,3,COFFEE 3.50 TEA 2.80 CAKE 4.20,1.0
+"Lightning v2, 4 steps",image-text-hard,chalk-menu,7,3.0,1,10987,3,3,COFFEE 3.50 TEA 2.80 CAKE 4.20,1.0
+25 steps,image-text-hard,book-cover,42,14.03,1,11051,3,3,THE QUIET RIVER ANNA MORROW,1.0
+25 steps,image-text-hard,book-cover,7,13.03,1,10635,3,3,THE QUIET RIVER ANNA MORROW,1.0
+"Turbo, 8 steps",image-text-hard,book-cover,42,7.01,1,11091,3,3,THE QUIET RIVER ANNA MORROW,1.0
+"Turbo, 8 steps",image-text-hard,book-cover,7,5.02,1,10987,3,3,THE QUIET RIVER ANNA MORROW,1.0
+"Turbo, 8 steps, official sigmas",image-text-hard,book-cover,42,7.02,1,11091,3,3,THE QUIET RIVER ANNA MORROW,1.0
+"Turbo, 8 steps, official sigmas",image-text-hard,book-cover,7,5.01,1,10987,3,3,THE QUIET RIVER ANNA MORROW,1.0
+"Lightning v2, 4 steps",image-text-hard,book-cover,42,5.02,1,11123,3,3,THE QUIET RIVER ANNA MORROW,1.0
+"Lightning v2, 4 steps",image-text-hard,book-cover,7,3.0,1,10987,3,3,THE QUIET RIVER ANNA MORROW,1.0
+25 steps,image-text-hard,neon-script,42,14.05,1,11051,3,3,open late,1.0
+25 steps,image-text-hard,neon-script,7,13.03,1,10955,3,3,open late,1.0
+"Turbo, 8 steps",image-text-hard,neon-script,42,7.02,1,11091,3,3,open late,1.0
+"Turbo, 8 steps",image-text-hard,neon-script,7,5.02,1,10987,3,3,open late,1.0
+"Turbo, 8 steps, official sigmas",image-text-hard,neon-script,42,7.03,1,11091,3,3,open late,1.0
+"Turbo, 8 steps, official sigmas",image-text-hard,neon-script,7,5.02,1,10987,3,3,open late,1.0
+"Lightning v2, 4 steps",image-text-hard,neon-script,42,5.02,1,11123,3,3,open late,1.0
+"Lightning v2, 4 steps",image-text-hard,neon-script,7,3.02,1,10987,3,3,open late,1.0
+25 steps,image-text-hard,highway-sign,42,14.03,1,11051,3,3,"EXIT 42 Riverside 2 km,",1.0
+25 steps,image-text-hard,highway-sign,7,13.03,1,10987,3,3,EXIT 42 Riverside 2 km,1.0
+"Turbo, 8 steps",image-text-hard,highway-sign,42,7.01,1,11091,3,3,EXIT 42\nRiverside\n2 km,0.957
+"Turbo, 8 steps",image-text-hard,highway-sign,7,5.02,1,10987,3,3,EXIT 42 Riverside 2 km,1.0
+"Turbo, 8 steps, official sigmas",image-text-hard,highway-sign,42,7.03,1,11091,3,3,EXIT 42 Riverside 2 km,1.0
+"Turbo, 8 steps, official sigmas",image-text-hard,highway-sign,7,5.0,1,10987,3,3,EXIT 42 Riverside 2 km,1.0
+"Lightning v2, 4 steps",image-text-hard,highway-sign,42,5.01,1,11123,3,3,EXIT 42 Riverside 2 km,1.0
+"Lightning v2, 4 steps",image-text-hard,highway-sign,7,3.02,1,10987,3,3,EXIT 42 Riverside 2 km,1.0
+25 steps,image-text-hard,tshirt-print,42,14.05,1,11051,3,3,CODE ALL NIGHT,1.0
+25 steps,image-text-hard,tshirt-print,7,13.03,1,10987,3,3,CODE ALL NIGHT,1.0
+"Turbo, 8 steps",image-text-hard,tshirt-print,42,7.02,1,11091,3,3,CODE ALL NIGHT,1.0
+"Turbo, 8 steps",image-text-hard,tshirt-print,7,5.02,1,10987,3,3,CODE ALL NIGHT,1.0
+"Turbo, 8 steps, official sigmas",image-text-hard,tshirt-print,42,7.02,1,11155,3,3,CODE ALL NIGHT,1.0
+"Turbo, 8 steps, official sigmas",image-text-hard,tshirt-print,7,5.02,1,10987,3,3,CODE ALL NIGHT,1.0
+"Lightning v2, 4 steps",image-text-hard,tshirt-print,42,5.03,1,11123,3,3,CODE ALT NIGHT,0.929
+"Lightning v2, 4 steps",image-text-hard,tshirt-print,7,3.0,1,10987,3,3,CODE ALL NIGHT,1.0
+25 steps,image-text-hard,warning-label,42,14.03,1,11051,3,3,AANJTION CAUTION HOT SURFACE DO NOT TOUCH,0.877
+25 steps,image-text-hard,warning-label,7,13.03,1,10987,3,3,CAUTION HOT SURFACE DO NOT TOUCH,1.0
+"Turbo, 8 steps",image-text-hard,warning-label,42,7.03,1,11091,3,3,AMARITW CAUTION HOT SURFACE DO NOT TOUCH,0.889
+"Turbo, 8 steps",image-text-hard,warning-label,7,5.01,1,10987,3,3,CAUTION HOT SURFACE DO NOT TOUCH,1.0
+"Turbo, 8 steps, official sigmas",image-text-hard,warning-label,42,7.03,1,11155,3,3,CAUTION HOT SURFACE DO NOT TOUCH,1.0
+"Turbo, 8 steps, official sigmas",image-text-hard,warning-label,7,5.02,1,10987,3,3,CAUTION HOT SURFACE DO NOT TOUCH,1.0
+"Lightning v2, 4 steps",image-text-hard,warning-label,42,5.03,1,11123,3,3,CAUTION HOT SURFACE DO NOT TOUCH,1.0
+"Lightning v2, 4 steps",image-text-hard,warning-label,7,3.02,1,10987,3,3,CAUTION HOT SURFACE DO NOT TOUCH,1.0
+25 steps,image-text-hard,handwritten-note,42,14.03,1,11051,4,4,"Meet me at the old bridge at seven, 窨未薛者椿昆阍。",0.895
+25 steps,image-text-hard,handwritten-note,7,13.02,1,10987,4,4,"Meet me at the old bridge at seven, 鬼棕辇诂灰，业昱，伸佗凭隶薇下验， 丈庅癞清育，庞牯戬的，一同。",0.687
+"Turbo, 8 steps",image-text-hard,handwritten-note,42,7.02,1,11155,4,4,"Meet me at the old bridge /1 f 罐一y自岛旋风 seod, Saln albet E psuortlmer, p 网缓，九 ad s 左取低，首ier平 and p1值美旅。扫时美，可喷搅由 战，ket il, crzt tlitor,",0.383
+"Turbo, 8 steps",image-text-hard,handwritten-note,7,5.02,1,10987,4,4,Meet i at the old bridge at 风珠立不有身跨图附， 与果陆人业先假稻熟， 不寐青桂床睨的上未. 采。,0.581
+"Turbo, 8 steps, official sigmas",image-text-hard,handwritten-note,42,7.01,1,11091,4,4,"Meet me at the old bridge k 这 给 她 , 流 看 走 蓝 皮 檬 屁 随。",0.651
+"Turbo, 8 steps, official sigmas",image-text-hard,handwritten-note,7,5.02,1,10987,4,4,"Meet me at the old bridge at seven,  满道舟迷笙马，倩金弄穗簇星镰。色，  今痴脊摘英花藏疏、迁谪。",0.701
+"Lightning v2, 4 steps",image-text-hard,handwritten-note,42,5.0,1,11123,4,4,"Meet me at the old bridge a spier,  小橋古木前，靜待君來。手起風雲變，  云深處，夢難圓。夜未央，劉賓客，風塵。  蝶戀花·秋夜  獨倚樓臺，聽雨聲，淚滿腮。書信未寄，  何日重逢？春歸去，紅顏老，淚千行。  自讀晏殊詞，內涵深處，韻味長。",0.375
+"Lightning v2, 4 steps",image-text-hard,handwritten-note,7,3.0,1,10987,4,4,Meet me at the old bridge 苏幕遮·燎沉香。鸟雀呼晴，侵晓窥檐语。 叶上初阳干宿雨，水面清圆，一一风荷举。,0.557

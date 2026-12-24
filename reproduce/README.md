@@ -28,12 +28,22 @@ python benchmark.py --suite mmlu-pro --model qwen3.5:4b --output qwen-4b-mmlu.cs
 - Output files are never overwritten. Choose a new name for each run. A stopped run leaves a partial CSV.
 - Run `ollama ps` during the test to see how much of the model sits in VRAM.
 
+### The two `hearth/` builds
+
+These use the original weights with the official Gemma 4 template added, because the downloaded packages ignore the thinking switch. Create them from the files in this folder:
+
+```
+ollama create hearth/gemma4-12b-heretic:q4_0 -f reproduce/gemma4-12b-heretic.Modelfile
+ollama create hearth/gemma4-26b-heretic:q4km -f reproduce/gemma4-26b-heretic.Modelfile
+```
+
 ## 3. What the runner sends
 
-It loads the model with a one-word warm-up outside the timer. Then it sends each prompt from `cases.csv`, in order, as a fresh single user message to `/api/chat`. There is no system message, history or tools. Requests stream with seed 42, an 8,192-token context, a 4,096-token output limit, ten-minute keep-alive and the model's own sampling defaults. The letter test sets `think: false`. MMLU-Pro and MATH-500 leave thinking at the model default.
+It loads the model with a one-word warm-up outside the timer. Then it sends each prompt from `cases.csv`, in order, as a fresh single user message to `/api/chat`. There is no system message, history or tools. Requests stream with seed 42, an 8,192-token context, a 4,096-token output limit, ten-minute keep-alive and the model's own sampling defaults. Every suite sets `think: false`. The `gpt-oss` builds still reason a little.
 
 ## 4. How answers are scored
 
+- **Code** (HumanEval+, MBPP+): correct when the code passes every hidden test. The runner only rescores these suites, because running them would execute model-written code outside a sandbox.
 - **Numbers** (letters, MATH-500): the last number after the last `Answer:` or `Answer=` label, ignoring case. If no label is present, the last number in the reply. Grouping commas are removed. Correct when within 0.000001 of the key.
 - **Letters A–J** (MMLU-Pro): the last labelled answer such as `Answer: H`, `answer is (H)` or `Final: **H**`. If none is present, a lone letter on the final line.
 - Text inside `<think>…</think>` is ignored. A missing answer counts as wrong. Every question carries equal weight.

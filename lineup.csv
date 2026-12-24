@@ -1,0 +1,54 @@
+kind,name,build,by,size_gb,status,note,progress,uncensored,source,results
+text,Nemotron Labs Dory 2.0 4B,Q8_0 run as BF16,NVIDIA,4.39,running,"Runs its layers in 1 to 4 loops, trading time for accuracy. Ollama can't run it yet, so it runs in a custom PyTorch engine.",1 loop 0/135;2 loops 135/135;3 loops 0/135;4 loops 112/135,,https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF,
+text,Qwen 3.8 27B,UD-IQ3_XXS,Alibaba,10.93,partial,Matched Qwen 3.6 35B on 40 questions. No tier tests yet.,,,https://huggingface.co/unsloth/Qwen3.8-27B-GGUF,?study=qwen
+text,Inkling 2 Mini,UD-IQ3_XXS,Thinking Machines,11.66,partial,38 questions answered. No tier tests yet.,,,https://huggingface.co/unsloth/Inkling-2-Mini-GGUF,
+text,Ternary Bonsai 2.5 27B,Q2_0,prism-ml,7.67,partial,33 questions answered. No tier tests yet.,,,https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF,
+text,MiniCPM5 15B,Q4_K_M,OpenBMB,9.12,partial,9 questions answered. No tier tests yet.,,,https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF,
+text,Nemotron 3.5 Bolt E2B,Q4_K_M,NVIDIA,4.09,partial,6 questions answered. No tier tests yet.,,,https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB,
+text,Qwen4 35B,UD-IQ2_M,Alibaba,26.61,partial,3 questions answered. No tier tests yet.,,,https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF,
+text,Cyber-Tiel Coder 35B,UD-IQ3_XXS,peculiar-ragdoll,13.21,partial,3 questions answered. No tier tests yet.,,1,https://huggingface.co/peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF,
+text,Nemotron 3.5 Bolt E4B,UD-Q4_K_XL,NVIDIA,5.06,queued,,,,https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF,
+text,Nemotron 3.5 Bolt 74B,24GB build,NVIDIA,22.02,queued,The official build. An uncensored 1-bit version already has results.,,,https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF,
+text,Qwen3-Coder-Next,UD-IQ2_M,Alibaba,24.96,queued,,,,https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF,
+text,Gemma 4 E4B Heretic,Q6_K,spale04,6.17,queued,,,1,,
+text,Nanbeige 4.3 3B,Q8_0,Nanbeige,4.43,queued,,,,https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF,
+text,MiniCPM5 2B,Q8_0,OpenBMB,2.68,queued,,,,https://huggingface.co/openbmb/MiniCPM5-2B-GGUF,
+text,Qwen4 35B GSQ-RCO,IQ3_XXS,ISTA-DASLab,,considering,Same model with a different compression method.,,,https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF,
+text,Swift Qwen4 35B,GSQ-RCO,ukisai,,considering,,,,https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF,
+text,Qwen4 35B Unbound 1.4,,nokeepai,,considering,,,1,https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound,
+text,MiniCPM5 15B Unbound,Q4_K_M,nokeepai,9.12,considering,,,1,https://huggingface.co/nokeepai/MiniCPM5-15B-A2.5B-Unbound-GGUF,
+text,Inkling 2 Mini Unbound 3.1,,nokeepai,,considering,,,1,https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound,
+text,Hermes 4.3 36B,,Nous Research,,considering,Needs a build small enough for this PC.,,,https://huggingface.co/NousResearch/Hermes-4.3-36B,
+image,Qwen-Image-2.1,int8,Alibaba,7.26,published,"28 prompts, two seeds each, at 25 steps and with two speed-up LoRAs. Editing is still being tested.",,,https://huggingface.co/Comfy-Org/Qwen-Image-2.1,?examples=generate
+image,Krea 2 Turbo,fp8,Krea,12.90,partial,9 prompts rendered.,,,https://huggingface.co/krea/Krea-2-Turbo,
+image,Qwen-Image-2.1,bf16,Alibaba,14.23,partial,"24 test edits. As harsh as the int8 ones, so the file format isn't the cause.",,,https://huggingface.co/Comfy-Org/Qwen-Image-2.1,
+image,FLUX 3 Image Klein,int8,Black Forest Labs,5.83,queued,Creates and edits.,,,https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy,
+image,MOSS-Image SFT,int8,OpenMOSS,5.41,queued,,,,https://huggingface.co/Comfy-Org/MOSS-Image,
+image,MOSS-Image Base,int8,OpenMOSS,5.41,queued,The version its camera LoRAs were made for.,,,https://huggingface.co/Comfy-Org/MOSS-Image,
+image,Ming-Image 0.2 Design,int8,inclusionAI,6.18,queued,Made for layouts and posters.,,,https://huggingface.co/Comfy-Org/Ming-Image,
+image,Ming-Image 0.2 Design-Layer,int8,inclusionAI,6.18,queued,Splits a picture into transparent layers.,,,https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer,
+image,Z-Image-Turbo,,Tongyi-MAI,,considering,,,,https://huggingface.co/Tongyi-MAI/Z-Image-Turbo,
+image,Iris 3B,,speridlabs,,considering,,,,https://huggingface.co/speridlabs/iris-3b,
+image,Krea 2 Raw,fp8,Krea,13.14,considering,For removing objects.,,,https://huggingface.co/Comfy-Org/Krea-2,
+image,Stable Diffusion 3.5 Medium,,Stability AI,,considering,,,,https://huggingface.co/stabilityai/stable-diffusion-3.5-medium,
+video,Wan 2.2 I2V A14B,Q4_K_M,Alibaba,19.30,queued,Image to video. Two models that take turns.,,,https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF,
+video,LightWan 2.2 I2V A14B,NVFP4,lightx2v,16.76,queued,A 4-step version of Wan 2.2.,,,https://huggingface.co/lightx2v/LightWan2.2-A14B,
+video,HunyuanVideo 1.5 I2V 480p,fp8,Tencent,8.34,queued,The smallest video model here.,,,https://huggingface.co/Comfy-Org/Hunyuan-Video-1.5,
+video,Wan 2.2 Rapid Mega v12.2,all-in-one,Phr00t,23.28,queued,,,1,https://huggingface.co/Phr00t/WAN2.2-14B-Rapid-AllInOne,
+video,MiniMax H3,W6A8,MiniMax,35.09,considering,Video with sound. Licence and memory fit need checking first.,,,https://huggingface.co/Comfy-Org/MiniMax-H3,
+video,FastH3,8 steps,FastVideo,,considering,A faster MiniMax H3.,,,https://huggingface.co/FastVideo/FastVideo-FastH3-Trim-Comfy,
+lora,Qwen-Image-2.1 Turbo,8 steps,for Qwen-Image-2.1,0.91,published,Speed-up. Two schedules compared.,,,https://huggingface.co/Comfy-Org/Qwen-Image-2.1,?examples=generate
+lora,Lightning v2 RL,4 steps,for Qwen-Image-2.1,0.69,published,Speed-up.,,,https://huggingface.co/lightx2v/Qwen-Image-2.1-Lightning-v2-RL,?examples=generate
+lora,lightx2v 4-step pair,4 steps,for Wan 2.2,1.37,queued,Speed-up.,,,https://huggingface.co/lightx2v/Wan2.2-Distill-Loras,
+lora,Smartphone Snapshot v15,style,for MOSS-Image Base,0.16,queued,Casual phone photo look.,,,https://huggingface.co/ai-characters/Smartphone-Snapshot-Photo-Reality_for_MOSS-Image-Base,
+lora,Trash Cam v1,style,for MOSS-Image Base,0.16,queued,Early phone camera look.,,,https://huggingface.co/ai-characters/Trash-Cam_for_MOSS-Image-Base,
+lora,UNPOSED Candid,style,for Krea 2 Turbo,,considering,Candid portraits.,,,https://huggingface.co/thatboymentor/SEEDRAAI-UNPOSED-Candid-Photography-Krea2,
+lora,Casual Phone Photo,style,for Qwen-Image-2.1,,considering,,,,https://huggingface.co/19nbrown/qwen-image-2.1-casual-phone-photo-style-lora,
+lora,Krea 2 Identity Edit,editing,for Krea 2,,considering,Keeps a person recognisable across edits.,,,https://huggingface.co/conradlocke/krea2-identity-edit,
+lora,Facial Realism CloseUp,video,for MiniMax H3,,considering,,,,https://huggingface.co/prithivMLmods/MiniMax-H3-Facial-Realism-CloseUp,
+reading,Chandra OCR 2,,Datalab,,published,602 pictures scored. Best at Indian-language scans.,,,https://huggingface.co/datalab-to/chandra-ocr-2,?study=ocr
+reading,PaddleOCR-VL 1.8,,PaddlePaddle,,published,"602 pictures scored. Best at Japanese, Korean, Chinese and Arabic-script words.",,,https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8,?study=ocr
+reading,PaddleOCR-VL 1.6,,PaddlePaddle,,published,602 pictures scored.,,,https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6,?study=ocr
+reading,Bodhan Indic-OCR,,Bodhan,,published,372 pictures scored. Best at single Indian-language words.,,,https://huggingface.co/bodhan-ai/indic-ocr,?study=ocr
+reading,LightOnOCR-3 0.8B,,LightOn,,published,230 pictures scored.,,,,?study=ocr
+reading,OvisOCR2,,ATH-MaaS,,published,18 full pages scored.,,,https://huggingface.co/ATH-MaaS/OvisOCR2,?study=ocr

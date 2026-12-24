@@ -30,7 +30,8 @@ def records(suite, model):
 
 models = csv_rows("models.csv")
 archive = {"replies": {}, "extra": {}}
-for name, suite in [("letters", "letters"), ("math-500", "math500"), ("mmlu-pro", "mmlu-pro")]:
+for name, suite in [("letters", "letters"), ("math-500", "math500"), ("mmlu-pro", "mmlu-pro"),
+                    ("humaneval-plus", "humanevalplus"), ("mbpp-plus", "mbppplus")]:
     runs = {m["model"]: records(suite, m) for m in models}
     replies = archive["replies"][name] = {}
     for row in csv_rows(name + "/results.csv"):

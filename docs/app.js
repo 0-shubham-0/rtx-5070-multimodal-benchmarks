@@ -320,7 +320,7 @@ function modal(html) {
 function methodology() {
   modal(`<small>The Local Index</small><h2>How we test</h2>
   <p>We ran Ollama on Windows 11 Pro with an RTX 5070 (12 GB), Ryzen 7 9700X and 32 GB of RAM. Larger models can use system RAM. Measured ${term("VRAM","vram")} alone doesn’t tell you whether a model fits entirely on the GPU.</p>
-  ${suites.map((k) => `<h3>${esc(B.suites[k].title)} · ${B.suites[k].cases.length} questions</h3><p>${{ letters: "Counting letters in words without tools. Only a subset of builds took this test.", "mmlu-pro": "Multiple-choice knowledge questions across 14 subjects.", "math-500": "Competition math problems with integer answers." }[k] || "See the published question set."}</p>`).join("")}
+  ${suites.map((k) => `<h3>${esc(B.suites[k].title)} · ${B.suites[k].cases.length} questions</h3><p>${{ letters: "Counting letters in words without tools. Only a subset of builds took this test.", "mmlu-pro": "Multiple-choice knowledge questions across 14 subjects.", "math-500": "Competition math problems with integer answers.", "humaneval-plus": "Python functions to finish, checked by running hidden tests. Ten builds took this test.", "mbpp-plus": "Short Python programs, checked by running hidden tests. Ten builds took this test." }[k] || "See the published question set."}</p>`).join("")}
   <h3>How to read the scores</h3><p>We average MMLU-Pro and MATH-500 ${term("accuracy","accuracy")} equally before rounding. A starts at 83%, B at 75%, C at 65% and D is below 65%. Builds missing either test have no tier. Small differences can reflect chance on these samples.</p>
   <p>Time includes reasoning and ends at the last ${term("token","token")}. Overall time averages the two test medians. Answers cut off at the output limit count as wrong.</p>
   <a href="?test=math-500">Explore the tests and sources →</a><br><a href="${repo}" target="_blank" rel="noopener">View the data and scoring code ↗</a>`);
@@ -356,7 +356,7 @@ document.addEventListener("click", (e) => {
     !b ||
     !b.isConnected ||
     (b.closest(".guide") && !b.hasAttribute("data-id")) ||
-    b.closest(".palette,.modeSwitch,.term") ||
+    b.closest(".palette,.modeSwitch,.term,.mediaView,.lineup,.study,.lightbox") ||
     b.hasAttribute("data-step")
   )
     return;
@@ -449,6 +449,8 @@ document.addEventListener("change", (e) => {
 });
 if (guide) launchGuide();
 else if (task) launchExamples();
+else if (url.searchParams.has("lineup")) launchLineup();
+else if (study) launchStudy();
 else if (url.searchParams.has("build")) launchProfile();
 else {
   const target = url.searchParams.get("compare");
@@ -460,8 +462,8 @@ else {
   mountIndex();
   $("footer").insertAdjacentHTML(
     "beforebegin",
-    '<section class="future"><small>What’s next</small><p>More model builds, coding and reasoning tests, plus image, audio and video comparisons.</p><a href="' +
-      repo +
-      '/blob/main/TODO.md">Roadmap ↗</a></section>',
+    '<section class="future"><small>What’s next</small><p>' +
+      B.lineup.filter((r) => r.status !== "published").length +
+      ' more models and LoRAs are being tested or planned, for text, images and video.</p><a href="?lineup">See the lineup →</a></section>',
   );
 }

@@ -1,1 +1,623 @@
-{"generate":[],"edit":[],"audio":[],"video":[]}
+{
+ "generate": [
+  {
+   "id": "count-fruit",
+   "prompt": "Exactly five oranges in a white ceramic bowl and exactly two bananas lying beside the bowl on a dark wooden table, soft window light, photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/count-fruit-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/count-fruit-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/count-fruit-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/count-fruit-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "stacked-books",
+   "prompt": "Three books stacked on a desk: a green book at the bottom, a blue book in the middle and a red book on top, a pair of round glasses resting on the red book, side light, photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/stacked-books-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/stacked-books-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/stacked-books-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/stacked-books-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "glass-window",
+   "prompt": "A clear glass of water with a lemon slice inside it on a windowsill, a city skyline visible through the window behind it, overcast day, photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/glass-window-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/glass-window-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/glass-window-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/glass-window-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "market-crowd",
+   "prompt": "A busy outdoor spice market with many people walking between stalls, colorful cone-shaped piles of spices, brass lanterns hanging above, afternoon sun, wide street photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/market-crowd-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/market-crowd-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/market-crowd-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/market-crowd-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "aerial-coast",
+   "prompt": "Aerial drone photo looking straight down at a winding river flowing into a turquoise sea, a small red lighthouse on a rocky point, white surf",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/aerial-coast-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/aerial-coast-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/aerial-coast-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/aerial-coast-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "macro-ladybug",
+   "prompt": "Macro photo of a red ladybug with black spots on a green leaf covered in water droplets, very shallow depth of field, blurred background",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/macro-ladybug-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/macro-ladybug-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/macro-ladybug-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/macro-ladybug-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "library-tall",
+   "prompt": "A cozy home library with floor-to-ceiling bookshelves, a wooden rolling ladder, a green velvet armchair and a reading lamp that is switched on, evening, photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/library-tall-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/library-tall-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/library-tall-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/library-tall-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "chef-waiter",
+   "prompt": "In a restaurant kitchen, a chef in a white uniform and tall white hat hands a plate of spaghetti to a smiling waiter wearing a black apron, photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/chef-waiter-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/chef-waiter-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/chef-waiter-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/chef-waiter-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "surfer-wave",
+   "prompt": "A surfer riding inside a huge curling ocean wave at sunset, spray frozen in the air, action sports photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/surfer-wave-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/surfer-wave-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/surfer-wave-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/surfer-wave-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "campfire-stars",
+   "prompt": "A campfire in a pine forest clearing at night, the Milky Way across a starry sky, exactly two tents glowing orange from lanterns inside, long exposure photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/campfire-stars-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/campfire-stars-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/campfire-stars-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/campfire-stars-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "giraffe-library",
+   "prompt": "A giraffe standing in a quiet public library reading a newspaper held in its mouth, people at tables ignoring it, photorealistic",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/giraffe-library-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/giraffe-library-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/giraffe-library-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/giraffe-library-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "breakfast-flatlay",
+   "prompt": "Overhead flat-lay photo of breakfast on a white table: one sunny-side-up egg, three strips of bacon, a cup of black coffee and a croissant",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/breakfast-flatlay-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/breakfast-flatlay-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/breakfast-flatlay-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/breakfast-flatlay-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "fox-snow",
+   "prompt": "A red fox sitting in fresh snow at dawn, soft golden light, photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/fox-snow-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/fox-snow-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/fox-snow-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/fox-snow-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "kitchen-counting",
+   "prompt": "A bright modern kitchen counter with exactly two green mugs and one yellow lemon next to a silver kettle, morning light, product photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/kitchen-counting-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/kitchen-counting-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/kitchen-counting-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/kitchen-counting-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "cyclist-rain",
+   "prompt": "A cyclist in a yellow raincoat riding through a rainy city street at night, neon reflections on wet asphalt, cinematic photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/cyclist-rain-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/cyclist-rain-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/cyclist-rain-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/cyclist-rain-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "spatial-left-right",
+   "prompt": "A white cat sitting on the left and a black dog sitting on the right on a wooden porch, both facing the camera, photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/spatial-left-right-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/spatial-left-right-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/spatial-left-right-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/spatial-left-right-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "portrait-hands",
+   "prompt": "Close-up portrait of an elderly woman with grey hair holding a cup of tea with both hands, warm indoor light, photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/portrait-hands-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/portrait-hands-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/portrait-hands-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/portrait-hands-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "sign-hearth",
+   "prompt": "A weathered wooden sign on a snowy hillside that reads HEARTH in carved capital letters, with exactly three red apples on a small bench in front of it, overcast winter light, photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/sign-hearth-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/sign-hearth-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/sign-hearth-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/sign-hearth-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "poster-two-lines",
+   "prompt": "A minimalist concert poster, black background, large white bold text on two lines: first line NIGHT SHIFT, second line LIVE 2027, a thin orange circle behind the text",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/poster-two-lines-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/poster-two-lines-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/poster-two-lines-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/poster-two-lines-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "shop-front",
+   "prompt": "A small bakery shop front with a green awning, the shop name BLUE OVEN painted in white letters above the window, loaves of bread in the window, street photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/shop-front-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/shop-front-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/shop-front-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/shop-front-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "label-jar",
+   "prompt": "A glass jar of honey on a table with a paper label that says WILD HONEY 250g in neat black print, soft daylight, product photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/label-jar-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/label-jar-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/label-jar-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/label-jar-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "chalk-menu",
+   "prompt": "A cafe chalkboard menu written in white chalk with three lines: COFFEE 3.50, TEA 2.80, CAKE 4.20, wooden frame, photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/chalk-menu-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/chalk-menu-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/chalk-menu-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/chalk-menu-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "book-cover",
+   "prompt": "A dark green hardcover book lying on a table; on the cover, the title THE QUIET RIVER in large gold serif letters and below it the author name ANNA MORROW in smaller letters, photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/book-cover-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/book-cover-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/book-cover-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/book-cover-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "neon-script",
+   "prompt": "A pink neon sign in flowing script letters that says open late, mounted on a dark brick wall at night",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/neon-script-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/neon-script-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/neon-script-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/neon-script-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "highway-sign",
+   "prompt": "A green motorway sign with white letters that reads EXIT 42 Riverside 2 km, above a highway, clear daylight, photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/highway-sign-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/highway-sign-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/highway-sign-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/highway-sign-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "tshirt-print",
+   "prompt": "A person wearing a plain white t-shirt with CODE ALL NIGHT printed across the chest in black block letters, studio photo, grey background",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/tshirt-print-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/tshirt-print-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/tshirt-print-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/tshirt-print-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "warning-label",
+   "prompt": "A yellow warning label on a grey metal machine with a flame symbol and the words CAUTION HOT SURFACE DO NOT TOUCH in bold black letters, photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/warning-label-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/warning-label-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/warning-label-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/warning-label-lightning.webp"
+    }
+   ]
+  },
+  {
+   "id": "handwritten-note",
+   "prompt": "A handwritten note on lined notebook paper in blue ink that says Meet me at the old bridge at seven, a pen lying next to it, photo",
+   "outputs": [
+    {
+     "model": "25 steps",
+     "src": "media/handwritten-note-base.webp"
+    },
+    {
+     "model": "Turbo, 8 steps",
+     "src": "media/handwritten-note-turbo.webp"
+    },
+    {
+     "model": "Turbo, 8 steps, official sigmas",
+     "src": "media/handwritten-note-turbo-sigmas.webp"
+    },
+    {
+     "model": "Lightning v2, 4 steps",
+     "src": "media/handwritten-note-lightning.webp"
+    }
+   ]
+  }
+ ],
+ "edit": [],
+ "audio": [],
+ "video": []
+}

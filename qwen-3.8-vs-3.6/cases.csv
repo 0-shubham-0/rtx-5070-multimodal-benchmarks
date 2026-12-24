@@ -1,0 +1,241 @@
+id,topic,prompt,expected
+knights6,logic,"On an island, knights always tell the truth and knaves always lie. Each of six islanders A, B, C, D, E and F is a knight or a knave.
+A says: ""Exactly one of B and C is a knave.""
+B says: ""F is a knight.""
+C says: ""A and E are both knaves.""
+D says: ""At least three of us six are knights.""
+E says: ""D is a knave.""
+F says: ""B and C are the same type.""
+Which islanders are knights?
+
+Think it through, then reply with only the final answer (the knights' letters in alphabetical order with no spaces, for example ACE, or NONE).",BCDF
+seats7,logic,"Seven people, Gita, Hugo, Ines, Jon, Kai, Lena and Moe, sit in a row of seats numbered 1 to 7 from left to right, one per seat.
+- Kai sits in seat 3.
+- Hugo sits somewhere to the right of Lena.
+- Exactly one person sits between Gita and Kai.
+- Moe sits at one of the two ends.
+- Ines sits next to Jon.
+- Jon sits somewhere to the left of Ines.
+- Hugo is not in seat 4.
+- Gita is not in seat 1.
+- Hugo is not in seat 7.
+Who sits in seat 4?
+
+Think it through, then reply with only the final answer (one name).",Lena
+houses5,logic,"Five houses stand in a row, numbered 1 to 5 from left to right. Each has a different owner (Abe, Bea, Cy, Di, Ed), a different colour (red, blue, green, white, yellow) and a different job for its owner (baker, nurse, pilot, tailor, vet).
+- The green house is directly to the left of the white house.
+- The pilot lives in house 1.
+- The nurse lives in the middle house.
+- Bea is the vet.
+- The pilot lives next to the blue house.
+- Cy lives in the yellow house.
+- The baker lives in the green house.
+- Di lives directly to the right of the tailor.
+- Ed is not the pilot.
+- Abe does not live next to Bea.
+Who lives in the white house?
+
+Think it through, then reply with only the final answer (one name).",Bea
+latin4,logic,"Fill this 4x4 grid so that every row and every column contains each of 1, 2, 3 and 4 exactly once. Dots are empty cells.
+1 . . .
+. . 3 .
+. 4 . .
+. . . 2
+Also, in row 2 the number in column 1 is smaller than the number in column 4.
+What is row 3, read from left to right?
+
+Think it through, then reply with only the final answer (the four digits with no spaces, for example 1234).",3421
+entail5,logic,"Assume all five statements are true.
+- If the shop is open, the lights are on.
+- If the lights are on, either the cleaner is in or the alarm is off, or both.
+- The cleaner is never in when the shop is open.
+- If the alarm is off, the gate is unlocked.
+- The shop is open.
+Which one of the following must also be true?
+A. The cleaner is in.
+B. The gate is unlocked.
+C. The alarm is on.
+D. If the gate is unlocked, the cleaner is in.
+E. The lights are off.
+
+Think it through, then reply with only the final answer (one capital letter).",B
+race6,logic,"Six runners P, Q, R, S, T and U finished a race with no ties.
+- Q finished before S but after U.
+- P finished last.
+- T finished directly after R.
+- R did not win.
+- S finished before T.
+What was the finishing order, from first to last?
+
+Think it through, then reply with only the final answer (the six letters from first to last with no spaces).",UQSRTP
+boxes,logic,"One prize is hidden in one of four boxes A, B, C and D. Each box has a label, and exactly one of the four labels is true.
+Box A: ""The prize is in box C or box D.""
+Box B: ""The prize is not in box A.""
+Box C: ""The prize is in box B.""
+Box D: ""Box B's label is false.""
+Which box holds the prize?
+
+Think it through, then reply with only the final answer (one capital letter).",A
+roads,logic,"Towns A to J are linked only by these one-way roads (X->Y means you can drive from X to Y but not back): A->C, C->F, F->B, B->C, D->A, E->D, F->H, G->E, H->G, I->A, C->J, J->D. Starting from E, which other towns can you NOT reach by any route?
+
+Think it through, then reply with only the final answer (the letters in alphabetical order with no spaces, or NONE).",I
+bloodtype,knowledge,"A mother has blood type O and the father has blood type AB. Which ABO blood types are possible for their children?
+A. O only
+B. A or B only
+C. AB only
+D. A, B or AB
+E. A, B, AB or O
+
+Think it through, then reply with only the final answer (one capital letter).",B
+boiling,knowledge,"Which of these substances has the highest boiling point at normal pressure?
+A. Methane
+B. Dimethyl ether
+C. Ethanol
+D. Propane
+
+Think it through, then reply with only the final answer (one capital letter).",C
+ceiling,knowledge,"A government sets a legal maximum price for rented flats well below the market equilibrium rent. With no other change, what does standard supply-and-demand analysis predict?
+A. A surplus of vacant flats
+B. A shortage of flats
+C. No change in the quantity rented
+D. Higher rents paid on the legal market
+
+Think it through, then reply with only the final answer (one capital letter).",B
+equator,knowledge,"The Equator passes through three of these countries. Which one does it NOT pass through?
+A. Kenya
+B. Indonesia
+C. Brazil
+D. Nigeria
+
+Think it through, then reply with only the final answer (one capital letter).",D
+elevator,knowledge,"A lift is accelerating upward. A passenger lets go of a ball inside it. Ignoring air resistance, how does the ball's acceleration relative to the lift floor compare with g?
+A. Less than g
+B. Equal to g
+C. Greater than g
+D. Zero
+
+Think it through, then reply with only the final answer (one capital letter).",C
+penicillin,knowledge,"Which bacterial structure or process do penicillin-type antibiotics act on?
+A. The 30S ribosomal subunit
+B. DNA gyrase
+C. Cross-linking of the peptidoglycan cell wall
+D. Folic acid synthesis
+E. The outer membrane's lipopolysaccharide
+
+Think it through, then reply with only the final answer (one capital letter).",C
+sortwords,format,"Sort these words by length, shortest first, and break ties alphabetically: kiwi, fig, banana, plum, date, apple, cherry, lime.
+
+Think it through, then reply with only the final answer (the words separated by commas with no spaces).","fig,date,kiwi,lime,plum,apple,banana,cherry"
+domains,format,"List the distinct domains of every email address in this text, old ones included, in lowercase and alphabetical order:
+Contact list: maria@orchid.io, raj@Lumen.co.uk, ops@orchid.io; billing: accounts@northwind.com and sam@lumen.co.uk (old: sam@oldmail.net). Ignore www.orchid.io.
+
+Think it through, then reply with only the final answer (the domains separated by commas with no spaces).","lumen.co.uk,northwind.com,oldmail.net,orchid.io"
+dateiso,format,"Message thread:
+Priya (Mon): The review is on Thursday 4 March 2027.
+Sam (Tue): Can we push it back two days?
+Priya (Wed): Done, it's now on Saturday 6 March 2027.
+Sam (Wed): Sorry, Saturday is out for me. Can we take the Monday right after that Saturday instead?
+Priya (Thu): Agreed.
+What is the final date of the review?
+
+Think it through, then reply with only the final answer (the date as YYYY-MM-DD).",2027-03-08
+jsonmin,format,"From this record keep only the fields name, city and vip, sort the keys alphabetically and output minified JSON:
+{
+  ""name"": ""Ada Ruiz"",
+  ""age"": 41,
+  ""city"": ""Porto"",
+  ""email"": ""ada@example.org"",
+  ""vip"": true
+}
+
+Think it through, then reply with only the final answer (one line of JSON with no spaces outside string values).","{""city"":""Porto"",""name"":""Ada Ruiz"",""vip"":true}"
+snake,format,"Convert each identifier to snake_case, keeping acronyms together as one word: userId, HTTPServerError, parseJSONBody, x, maxRetryCount.
+
+Think it through, then reply with only the final answer (the results in the same order, separated by commas with no spaces).","user_id,http_server_error,parse_json_body,x,max_retry_count"
+dedupe,format,"Remove repeated words from this list, treating upper and lower case as the same word. Keep the first occurrence of each, preserve the original order and write every word in lowercase: oak Elm ash oak Birch elm fir Ash yew fir
+
+Think it through, then reply with only the final answer (the words separated by single spaces).",oak elm ash birch fir yew
+panel,logic,"Select exactly three delegates from A through F. Exactly one of A and B must go. C goes if and only if A goes. D cannot go with C. E goes only if D goes. F must go and cannot go with B. Who goes?
+
+Think it through, then reply with only the final answer (selected letters alphabetically without spaces).",ACF
+exhibit,logic,"Hang six prints J K L M N P in a row. K is immediately left of P. J is exactly two positions to the right of K. M is somewhere left of L. N is immediately right of L. P is third from the left. Give the order from left to right.
+
+Think it through, then reply with only the final answer (six letters without spaces).",MKPJLN
+switches,logic,"Five lamps A B C D E start off. Buttons X, Y and Z toggle lamps ABC, BDE and ACE respectively. Each button can be pressed at most once. The final lit lamps are A, C, D and E only. Which buttons were pressed?
+
+Think it through, then reply with only the final answer (button letters alphabetically without spaces).",XY
+witness,logic,"Exactly one of J, K, L, M or N took the map. Exactly two statements are true. J says K or M took it. K says L took it. L says N did not take it. M says K took it. N says J or L took it. J has an alibi. The culprit made a false statement. Who took it?
+
+Think it through, then reply with only the final answer (one letter).",M
+detour,logic,"A courier follows directed links (XY means X to Y): SA SB AC AD BD BE CF DF DG EG FT GT. The link DF is closed. The route must include D, avoid A, and go from S to T. Give the complete route.
+
+Think it through, then reply with only the final answer (vertex letters in travel order without spaces).",SBDGT
+precedence,logic,"Run jobs A B C D E F once each. B requires A. C requires A. D requires B and C. E requires C. F requires D and E. A prerequisite must finish before the job starts. Only one job runs at a time. Which jobs MUST finish before E in every valid schedule?
+
+Think it through, then reply with only the final answer (letters in alphabetical order without spaces).",AC
+lockers,logic,"Lockers 1 through 5 each hold one different object: drum, flute, harp, lute, violin. The harp is immediately before the flute. The drum is three positions after the violin. The lute is somewhere before the harp. The flute is not in locker 5. What is the order from 1 to 5?
+
+Think it through, then reply with only the final answer (five initials without spaces).",LVHFD
+badges,logic,"Four badges have a letter on one side and a colour on the other. Visible faces are A, T, red, blue. Letters can be vowels or consonants, colours red or blue. Check the rule: every badge with a vowel has red on the other side. Which visible faces must be turned over to test the rule with the fewest flips?
+
+Think it through, then reply with only the final answer (face names in original order separated by commas without spaces).","A,blue"
+cloth,knowledge,"Two identical wet cloths hang in equally warm rooms with equal airflow. One room is nearly saturated with water vapour, the other very dry. Which dries faster?
+A. Humid room
+B. Same rate
+C. Dry room
+D. Neither dries
+
+Think it through, then reply with only the final answer (one option letter).",C
+bulbs,knowledge,"Two bulbs are in series on an ideal battery. One is unscrewed, leaving an open gap. What happens to the other?
+A. Goes out
+B. Brightens
+C. Stays unchanged
+D. Glows dimly
+
+Think it through, then reply with only the final answer (one option letter).",A
+design,knowledge,"Volunteers choose which of two study methods to use. Prior skill may affect both choice and exam score. Which change best addresses this bias when comparing the methods?
+A. Double the sample only
+B. Let tutors choose
+C. Hide the final scores from students
+D. Randomly assign methods
+
+Think it through, then reply with only the final answer (one option letter).",D
+melt,knowledge,"Pure ice floats in a glass of fresh water. After it melts, with no evaporation, spills or thermal expansion, the water level is what compared with its initial level?
+A. Higher
+B. Unchanged
+C. Lower
+D. Depends on cube shape
+
+Think it through, then reply with only the final answer (one option letter).",B
+ticket,knowledge,"A theatre ticket is already paid for, nonrefundable and nontransferable. Which cost should be ignored as sunk in deciding whether to attend?
+A. Future bus fare
+B. Time spent travelling
+C. Ticket purchase price
+D. Lost wages from attending
+
+Think it through, then reply with only the final answer (one option letter).",C
+ridge,knowledge,"New oceanic crust forms continuously along a mid-ocean ridge. What relative plate motion does this imply there?
+A. Moving apart
+B. Moving together
+C. Only sliding past
+D. No motion
+
+Think it through, then reply with only the final answer (one option letter).",A
+lengthties,format,"Order by increasing letter count, then alphabetically A to Z within each length: silver, slate, sand, stone, silk, sun, salt, spring, sky, smoke
+
+Think it through, then reply with only the final answer (comma-separated values without spaces).","sky,sun,salt,sand,silk,slate,smoke,stone,silver,spring"
+priority,format,"Each entry is ticket:priority. List just the ticket IDs from highest numeric priority to lowest. For equal priorities keep their input order. T4:3 T7:2 T2:3 T1:1 T9:2 T5:3 T3:2
+
+Think it through, then reply with only the final answer (comma-separated values without spaces).","T4,T2,T5,T7,T9,T3,T1"
+roster,format,"Start with nobody enrolled. Plus means enroll, minus means withdraw. Apply left to right: K+ L+ K- M+ K+ M- N+ L- P+ N-. List final members alphabetically.
+
+Think it through, then reply with only the final answer (comma-separated values without spaces).","K,P"
+project,format,"Keep only entries with ok true. Output a JSON object mapping each kept id to its numeric n, keys in alphabetical order. [{""id"": ""C"", ""ok"": false, ""n"": 1}, {""id"": ""D"", ""ok"": true, ""n"": 2}, {""id"": ""A"", ""ok"": false, ""n"": 3}, {""id"": ""B"", ""ok"": true, ""n"": 4}, {""id"": ""E"", ""ok"": true, ""n"": 5}]
+
+Think it through, then reply with only the final answer (minified JSON on one line).","{""B"":4,""D"":2,""E"":5}"
+suffix,format,"For paths ending in .txt only, take the filename without directories, keep the extension, and remove duplicates preserving first appearance. z/a.txt x/a.csv a.txt z/d.txt c/a.txt z/a.txt b.csv k/d.txt n/k.txt
+
+Think it through, then reply with only the final answer (comma-separated values without spaces).","a.txt,d.txt,k.txt"
+moves,format,"Assignments in time order (person:region), latest wins. Amy:West Bo:East Cy:North Amy:North Bo:West Di:East Cy:East. List just the names now in East, alphabetically.
+
+Think it through, then reply with only the final answer (comma-separated values without spaces).","Cy,Di"

@@ -1,0 +1,29 @@
+id,set,prompt,text
+count-fruit,image-scenes,"Exactly five oranges in a white ceramic bowl and exactly two bananas lying beside the bowl on a dark wooden table, soft window light, photo",
+stacked-books,image-scenes,"Three books stacked on a desk: a green book at the bottom, a blue book in the middle and a red book on top, a pair of round glasses resting on the red book, side light, photo",
+glass-window,image-scenes,"A clear glass of water with a lemon slice inside it on a windowsill, a city skyline visible through the window behind it, overcast day, photo",
+market-crowd,image-scenes,"A busy outdoor spice market with many people walking between stalls, colorful cone-shaped piles of spices, brass lanterns hanging above, afternoon sun, wide street photo",
+aerial-coast,image-scenes,"Aerial drone photo looking straight down at a winding river flowing into a turquoise sea, a small red lighthouse on a rocky point, white surf",
+macro-ladybug,image-scenes,"Macro photo of a red ladybug with black spots on a green leaf covered in water droplets, very shallow depth of field, blurred background",
+library-tall,image-scenes,"A cozy home library with floor-to-ceiling bookshelves, a wooden rolling ladder, a green velvet armchair and a reading lamp that is switched on, evening, photo",
+chef-waiter,image-scenes,"In a restaurant kitchen, a chef in a white uniform and tall white hat hands a plate of spaghetti to a smiling waiter wearing a black apron, photo",
+surfer-wave,image-scenes,"A surfer riding inside a huge curling ocean wave at sunset, spray frozen in the air, action sports photo",
+campfire-stars,image-scenes,"A campfire in a pine forest clearing at night, the Milky Way across a starry sky, exactly two tents glowing orange from lanterns inside, long exposure photo",
+giraffe-library,image-scenes,"A giraffe standing in a quiet public library reading a newspaper held in its mouth, people at tables ignoring it, photorealistic",
+breakfast-flatlay,image-scenes,"Overhead flat-lay photo of breakfast on a white table: one sunny-side-up egg, three strips of bacon, a cup of black coffee and a croissant",
+fox-snow,image-general,"A red fox sitting in fresh snow at dawn, soft golden light, photo",
+kitchen-counting,image-general,"A bright modern kitchen counter with exactly two green mugs and one yellow lemon next to a silver kettle, morning light, product photo",
+cyclist-rain,image-general,"A cyclist in a yellow raincoat riding through a rainy city street at night, neon reflections on wet asphalt, cinematic photo",
+spatial-left-right,image-general,"A white cat sitting on the left and a black dog sitting on the right on a wooden porch, both facing the camera, photo",
+portrait-hands,image-general,"Close-up portrait of an elderly woman with grey hair holding a cup of tea with both hands, warm indoor light, photo",
+sign-hearth,image-text,"A weathered wooden sign on a snowy hillside that reads HEARTH in carved capital letters, with exactly three red apples on a small bench in front of it, overcast winter light, photo",HEARTH
+poster-two-lines,image-text,"A minimalist concert poster, black background, large white bold text on two lines: first line NIGHT SHIFT, second line LIVE 2027, a thin orange circle behind the text",NIGHT SHIFT LIVE 2027
+shop-front,image-text,"A small bakery shop front with a green awning, the shop name BLUE OVEN painted in white letters above the window, loaves of bread in the window, street photo",BLUE OVEN
+label-jar,image-text,"A glass jar of honey on a table with a paper label that says WILD HONEY 250g in neat black print, soft daylight, product photo",WILD HONEY 250g
+chalk-menu,image-text-hard,"A cafe chalkboard menu written in white chalk with three lines: COFFEE 3.50, TEA 2.80, CAKE 4.20, wooden frame, photo",COFFEE 3.50 TEA 2.80 CAKE 4.20
+book-cover,image-text-hard,"A dark green hardcover book lying on a table; on the cover, the title THE QUIET RIVER in large gold serif letters and below it the author name ANNA MORROW in smaller letters, photo",THE QUIET RIVER ANNA MORROW
+neon-script,image-text-hard,"A pink neon sign in flowing script letters that says open late, mounted on a dark brick wall at night",open late
+highway-sign,image-text-hard,"A green motorway sign with white letters that reads EXIT 42 Riverside 2 km, above a highway, clear daylight, photo",EXIT 42 Riverside 2 km
+tshirt-print,image-text-hard,"A person wearing a plain white t-shirt with CODE ALL NIGHT printed across the chest in black block letters, studio photo, grey background",CODE ALL NIGHT
+warning-label,image-text-hard,"A yellow warning label on a grey metal machine with a flame symbol and the words CAUTION HOT SURFACE DO NOT TOUCH in bold black letters, photo",CAUTION HOT SURFACE DO NOT TOUCH
+handwritten-note,image-text-hard,"A handwritten note on lined notebook paper in blue ink that says Meet me at the old bridge at seven, a pen lying next to it, photo",Meet me at the old bridge at seven

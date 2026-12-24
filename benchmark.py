@@ -1,4 +1,4 @@
-"""Check the published tables, or rerun any suite against a local Ollama server.
+"""Check the published tables, or rerun a question suite against a local Ollama server.
 
     python benchmark.py                      # rescore every results.csv and print the tables
     python benchmark.py --markdown           # print the README tables
@@ -19,11 +19,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 FIELDS = ["model", "id", "answer", "passed", "seconds", "output_tokens", "note"]
 
-# Request settings per suite, as recorded. think=None leaves thinking at the model default.
+# Request settings per suite, as recorded. Thinking was off. gpt-oss always reasons a little,
+# and builds without a thinking switch ignore the setting.
+# "tests" suites are rescored only: running them would execute model-written code.
 SUITES = {
     "letters": {"title": "Letter counting", "grader": "number", "think": False, "cases": 42},
-    "mmlu-pro": {"title": "MMLU-Pro sample", "grader": "choice", "think": None, "cases": 60},
-    "math-500": {"title": "MATH-500 sample", "grader": "number", "think": None, "cases": 40},
+    "mmlu-pro": {"title": "MMLU-Pro sample", "grader": "choice", "think": False, "cases": 60},
+    "math-500": {"title": "MATH-500 sample", "grader": "number", "think": False, "cases": 40},
+    "humaneval-plus": {"title": "HumanEval+ sample", "grader": "tests", "think": False, "cases": 40},
+    "mbpp-plus": {"title": "MBPP+ sample", "grader": "tests", "think": False, "cases": 40},
 }
 
 NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?|-?\.\d+")
@@ -65,6 +69,8 @@ def correct(grader, answer, expected):
         return False
     if grader == "choice":
         return answer == expected.upper()
+    if grader == "tests":
+        return answer == expected
     return abs(float(answer) - float(expected)) <= 1e-6
 
 
@@ -108,6 +114,11 @@ def ask(host, model, prompt, think, warm=False):
 
 def run(host, suite, model, output, limit):
     spec = SUITES[suite]
+    if spec["grader"] == "tests":
+        raise SystemExit(
+            f"{suite} can only be rescored. Running it would execute model-written code, "
+            "which needs a sandbox this script doesn't have."
+        )
     cases = read_rows(ROOT / suite / "cases.csv")[:limit]
     known = read_models()
     with api(host, "tags") as response:

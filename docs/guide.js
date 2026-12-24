@@ -31,6 +31,34 @@ const guides = {
     paper: "https://arxiv.org/abs/2406.01574",
     credit: "Wang et al., MMLU-Pro (2024). MIT license.",
   },
+  "humaneval-plus": {
+    title: "Finishing a function",
+    intro:
+      "Can a model write a function that works? It gets the name, a description and a few examples. Then hidden tests run the code.",
+    selection:
+      "HumanEval+ takes OpenAI’s HumanEval tasks and adds many more hidden tests. We used a random sample of 40 tasks. Ten builds took it, with thinking off.",
+    scoring:
+      "The code has to pass every hidden test. AssertionError means it ran and gave a wrong result. Other errors mean it crashed or wasn’t valid Python.",
+    source: "evalplus / humanevalplus",
+    link: "https://huggingface.co/datasets/evalplus/humanevalplus",
+    paper: "https://arxiv.org/abs/2305.01210",
+    credit:
+      "Chen et al. created HumanEval. Liu et al. added the extra tests for EvalPlus. Apache 2.0 license.",
+  },
+  "mbpp-plus": {
+    title: "Short programs",
+    intro:
+      "Can a model turn one sentence into working code? Each task has a short description and one example of the right result. Hidden tests check the rest.",
+    selection:
+      "MBPP+ takes Google’s Mostly Basic Python Problems and adds many more hidden tests. We used a random sample of 40 tasks. Ten builds took it, with thinking off. None of them solved nine of the tasks.",
+    scoring:
+      "The code has to pass every hidden test. AssertionError means it ran and gave a wrong result. Other errors mean it crashed or wasn’t valid Python.",
+    source: "evalplus / mbppplus",
+    link: "https://huggingface.co/datasets/evalplus/mbppplus",
+    paper: "https://arxiv.org/abs/2305.01210",
+    credit:
+      "Austin et al. created MBPP. Liu et al. added the extra tests for EvalPlus. Apache 2.0 license.",
+  },
   letters: {
     title: "Letter counting",
     intro:
@@ -45,8 +73,27 @@ const guides = {
     first: "letters-i-indivisibility",
   },
 };
+const isCode = (key) => key === "humaneval-plus" || key === "mbpp-plus";
+// The function each coding task asks for: the last one defined, or the first one its example calls.
+function functionName(prompt) {
+  const defined = [...prompt.matchAll(/^def (\w+)/gm)].pop();
+  if (defined) return defined[1];
+  const calls = prompt.slice(prompt.indexOf("assert ")).matchAll(/(\w+)\(/g);
+  return [...calls].map((c) => c[1]).find((name) => !/^(set|sorted|list|tuple|round|len|isclose|str)$/.test(name));
+}
+function testTabs(current) {
+  const order = ["math-500", "mmlu-pro", "humaneval-plus", "mbpp-plus", "letters"];
+  const link = (href, id, name) =>
+    `<a href="${href}" aria-current="${id === current ? "page" : "false"}">${Bench.esc(name)}</a>`;
+  return `<div class="tasks">${[
+    ...[...order, ...Bench.suites.filter((s) => !order.includes(s))].map((s) => link("?test=" + s, s, Bench.B.suites[s].title)),
+    ...Object.entries(studies).map(([k, [name]]) => link("?study=" + k, k, name)),
+  ].join("")}</div>`;
+}
 function questionText(prompt) {
   return prompt
+    .replace(/^Complete the following Python function\. Reply with .*? Do not include tests or example usage\.\s*/, "")
+    .replace(/\s*Reply with the complete code, including imports, in a single ```python code block\. Do not include tests\.\s*$/, "")
     .replace(/^.*?Answer: <(?:letter|integer)>'\.\s*\n\s*/, "")
     .replace(/ At the end, write the final answer as an integer in the form 'Answer: <integer>'\.\s*$/, "")
     .replace(/\s+Think briefly, then end with 'Answer: <answer>'\.\s*$/, "")
@@ -85,6 +132,12 @@ function renderFormula(s) {
 }
 
 function formatPrompt(prompt, key) {
+  if (isCode(key))
+    return prompt
+      .replace(/(must pass this test:)\s*([\s\S]+)$/, "$1\n```python\n$2\n```")
+      .split(/```python\n([\s\S]*?)\n?```/)
+      .map((s, i) => i % 2 ? `<code class="codeBlock">${Bench.esc(s)}</code>` : Bench.esc(s.trim()))
+      .join("");
   if (key !== "math-500") return Bench.esc(prompt);
   return prompt
     .split(
@@ -123,11 +176,17 @@ function launchGuide() {
   for (const row of suite.results) attempts.get(row[1])?.push(row);
   $("main").innerHTML =
     `<div class="examples guide"><small>Benchmark guide</small><h1>${esc(info.title)}</h1>
-  <div class="tasks">${["math-500", "mmlu-pro", "letters", ...suites.filter((s) => !guides[s])].map((s) => `<a href="?test=${s}" aria-current="${s === k ? "page" : "false"}">${esc(B.suites[s].title)}</a>`).join("")}</div>
+  ${testTabs(k)}
   <p class="lead">${info.intro}</p>
   <div class="lesson"><section id="challenge"></section><section class="source"><h3>Inside the sample</h3><p>${info.selection}</p><h3>Source</h3><a href="${info.link}" target="_blank" rel="noopener">${info.source} ↗</a><p>${info.credit}</p>
   ${info.paper ? `<a href="${info.paper}" target="_blank" rel="noopener">Research paper ↗</a>` : ""}</section></div>
-  <h2>Where models struggled</h2><p>Each bar shows the share of correct answers across all tested builds in that subject. A small sample can make a subject look easier or harder.</p>
+  <h2>Where models struggled</h2>${isCode(k) ? `<p>The ten hardest tasks. Each bar shows how many of the ${attempts.get(cases[0].id).length} builds passed.</p>
+  <div class="subjects codeTasks">${cases
+    .map((c) => ({ c, n: attempts.get(c.id).filter((r) => r[3]).length }))
+    .sort((a, b) => a.n - b.n)
+    .slice(0, 10)
+    .map(({ c, n }) => `<div><a href="?test=${k}&amp;question=${encodeURIComponent(c.id)}">${esc(functionName(c.prompt))}</a><meter max="${attempts.get(c.id).length}" value="${n}"></meter>${n} / ${attempts.get(c.id).length}</div>`)
+    .join("")}</div>` : `<p>Each bar shows the share of correct answers across all tested builds in that subject. A small sample can make a subject look easier or harder.</p>
   <div class="subjects">${[...new Set(cases.map(topic))]
     .map((name) => {
       const group = cases.filter((c) => topic(c) === name),
@@ -143,7 +202,7 @@ function launchGuide() {
       ({ name, n, score }) =>
         `<div><span>${esc(name)} (${n})</span><meter max="1" value="${score}"></meter>${pct(score)}</div>`,
     )
-    .join("")}</div>
+    .join("")}</div>`}
   <h2>How the test runs</h2><p>${info.scoring} Each prompt gets one attempt with an 8,192-token ${term("context","context")} and an output limit of 4,096 ${term("tokens","token")}. Missing answers count as wrong. Timing includes any reasoning before the final answer.</p>
   <div class="tasks"><a href="${repo}/raw/main/${k}/cases.csv" download>Questions CSV ↓</a><a href="${repo}/raw/main/${k}/results.csv" download>Results CSV ↓</a><button data-guide-method>Test setup</button></div></div>`;
   $("[data-guide-method]").onclick = methodology;
@@ -154,7 +213,7 @@ function launchGuide() {
     $("#challenge").innerHTML =
       `<small>Try a question · ${esc(c.topic.replace("level", "Level ") || suite.title)}</small>
     <div class="prompt">${cleanPrompt(c, k)}</div>
-    <details><summary>Reveal answer and results</summary><h3>Answer &nbsp; ${esc(c.expected)}</h3><p>${passed.length} of ${rows.length} builds got it right.</p>
+    <details><summary>${isCode(k) ? "See which builds passed" : "Reveal answer and results"}</summary>${isCode(k) ? "" : `<h3>Answer &nbsp; ${esc(c.expected)}</h3>`}<p>${passed.length} of ${rows.length} builds got it right.</p>
     <div class="attempts">${rows.map(([key, , answer, pass, sec]) => {
       const model = models.find(m => m.key === key);
       const name = model

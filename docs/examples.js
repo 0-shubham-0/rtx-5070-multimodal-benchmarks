@@ -3,11 +3,11 @@ const tasks = {
   text: ["Text", "Compare answers to the same question."],
   generate: [
     "Text to image",
-    "Compare prompt adherence, fine details and composition.",
+    "The same prompt and seed for every setup. Pick a prompt, then drag the slider or open a picture to flip between them.",
   ],
   edit: [
     "Image to image",
-    "Check what changed and what stayed faithful to the source.",
+    "Drag to see what changed and what stayed the same.",
   ],
   audio: [
     "Audio",
@@ -15,7 +15,7 @@ const tasks = {
   ],
   video: [
     "Video",
-    "Compare motion, consistency across frames and prompt adherence.",
+    "Play clips in step, slow them down, or compare the same moments frame by frame.",
   ],
 };
 const url = new URL(location.href);
@@ -40,6 +40,7 @@ function launchExamples() {
       .join("")}</div>
     <section id="samples"></section></div>`;
   const samples = $("#samples");
+  if (["generate", "edit", "video"].includes(task)) return launchMedia(samples);
   let index = 0,
     mode = "different",
     test = "mmlu-pro";
@@ -101,7 +102,7 @@ function launchExamples() {
     <div class="sampleGrid">${selectors.join("")}</div>` +
       (!c
         ? "<p>No shared questions match this outcome. Try another filter.</p>"
-        : `<div class="question"><small>${esc(c.topic || B.suites[test].title)}</small><p class="prompt">${cleanPrompt(c, test)}</p><b>Answer key &nbsp; ${esc(c.expected)}</b></div>
+        : `<div class="question"><small>${esc(c.topic || B.suites[test].title)}</small><p class="prompt">${cleanPrompt(c, test)}</p><b>${isCode(test) ? "Goal" : "Answer key"} &nbsp; ${esc(c.expected)}</b></div>
     <div class="sampleGrid">${pair
       .map((d, i) => {
         const row = sets[i].get(c.id);
