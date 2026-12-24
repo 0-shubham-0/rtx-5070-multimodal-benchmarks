@@ -37,7 +37,7 @@ function launchLineup() {
   let status = "";
   const running = B.lineup.filter((r) => r.status === "running");
   const area = $("main");
-  area.innerHTML = `<div class="examples lineup"><small>Local AI &nbsp; / &nbsp; Lineup</small><h1>What’s being tested</h1>
+  area.innerHTML = `<div class="examples lineup"><h1>What’s being tested</h1>
     ${running
       .map(
         (r) => `<section class="nowTesting"><div>${lineupChip(r.status)}<h2>${esc(r.name)}</h2><p>${esc(r.note)}</p><a href="${esc(r.source)}" target="_blank" rel="noopener">Model page ↗</a></div>
@@ -63,7 +63,7 @@ function launchLineup() {
     $("#states").innerHTML = Object.entries(lineupStatus)
       .map(
         ([k, [name, help]]) =>
-          `<button class="stateFilter" data-status="${k}" title="${help}" aria-pressed="${k === status}" ${count(kind, k) ? "" : "disabled"}>${name} <span>${count(kind, k)}</span></button>`,
+          `<button class="stateFilter" data-status="${k}" title="${help}" aria-pressed="${k === status}" ${count(kind, k) ? "" : "disabled"}><span class="status ${k}">${name}</span> <span>${count(kind, k)}</span></button>`,
       )
       .join("");
     const order = Object.keys(lineupStatus);

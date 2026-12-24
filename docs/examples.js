@@ -26,12 +26,13 @@ const examplesLink =
   '<a class="exampleLink" href="?examples=text">Examples ↗</a>';
 function launchExamples() {
   const area = $("main");
+  document.title = tasks[task][0] + " examples · The Local Index";
   $("header").innerHTML =
     brand +
     '<div class="links">' +
     method +
     '<a href="./">← Benchmarks</a></div>';
-  area.innerHTML = `<div class="examples"><small>Local AI &nbsp; / &nbsp; Examples</small><h1>Compare outputs</h1>
+  area.innerHTML = `<div class="examples"><h1>Compare outputs</h1>
     <div class="tasks">${Object.entries(tasks)
       .map(
         ([k, [name]]) =>

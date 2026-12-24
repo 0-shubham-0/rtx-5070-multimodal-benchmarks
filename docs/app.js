@@ -116,7 +116,7 @@ const brand = `<a class="brand" href="./">The Local Index</a>`;
 $("header").innerHTML =
   brand + "<small>Independent hardware tests</small>" + links;
 $("#intro").innerHTML =
-  `<div><small>Field guide &nbsp; / &nbsp; Local AI</small><h1>One graphics card.<br><em>Many minds.</em></h1><p>I tested local AI models on an RTX 5070. Explore how different versions of the same model perform on a home PC.</p></div>${engraving()}`;
+  `<div><h1>One graphics card.<br><em>Many minds.</em></h1><p>I tested local AI models on an RTX 5070. Explore how different versions of the same model perform on a home PC.</p></div>${engraving()}`;
 network();
 $("footer").innerHTML =
   `<button data-method>How we test</button><span>${models.length} builds · ${families.length} families · ${suites.length} tests</span>${method}<a href="${repo}/tree/main/reproduce">Reproduce the tests ↗</a>`;
@@ -314,11 +314,12 @@ function switchView(k) {
 const dialog = $("dialog");
 function modal(html) {
   $("article").innerHTML = html;
+  dialog.setAttribute("aria-label", $("article h2").textContent);
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
 }
 function methodology() {
-  modal(`<small>The Local Index</small><h2>How we test</h2>
+  modal(`<h2>How we test</h2>
   <p>We ran Ollama on Windows 11 Pro with an RTX 5070 (12 GB), Ryzen 7 9700X and 32 GB of RAM. Larger models can use system RAM. Measured ${term("VRAM","vram")} alone doesn’t tell you whether a model fits entirely on the GPU.</p>
   ${suites.map((k) => `<h3>${esc(B.suites[k].title)} · ${B.suites[k].cases.length} questions</h3><p>${{ letters: "Counting letters in words without tools. Only a subset of builds took this test.", "mmlu-pro": "Multiple-choice knowledge questions across 14 subjects.", "math-500": "Competition math problems with integer answers.", "humaneval-plus": "Python functions to finish, checked by running hidden tests. Ten builds took this test.", "mbpp-plus": "Short Python programs, checked by running hidden tests. Ten builds took this test." }[k] || "See the published question set."}</p>`).join("")}
   <h3>How to read the scores</h3><p>We average MMLU-Pro and MATH-500 ${term("accuracy","accuracy")} equally before rounding. A starts at 83%, B at 75%, C at 65% and D is below 65%. Builds missing either test have no tier. Small differences can reflect chance on these samples.</p>
@@ -326,7 +327,7 @@ function methodology() {
   <a href="?test=math-500">Explore the tests and sources →</a><br><a href="${repo}" target="_blank" rel="noopener">View the data and scoring code ↗</a>`);
 }
 function report(d) {
-  modal(`<small>${esc(d.family)} / Tier ${d.grade}</small><h2>${esc(d.name)}</h2><p>${esc(d.key)}</p>
+  modal(`<h2>${esc(d.name)}</h2><p>${esc(d.key)}${d.score == null ? "" : ` · Tier ${d.grade}`}</p>
   <a class="action profileLink" href="${profileUrl(d)}">Open model profile →</a>
   <div class="stats">${metrics.map(([k, fn]) => `<div>${metricTerm(k)}<b>${esc(fn(d))}</b></div>`).join("")}</div>
   <h3>Test results</h3><div class="reportTests">

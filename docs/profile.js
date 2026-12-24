@@ -139,13 +139,13 @@ function showProfile(root, d, archive) {
   const stats = `<dl class="profileStats">${figures.map(([v,k]) =>
     `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
   const footprint = weightFigure(d, catalog);
-  const results = `<section class="testBreakdown"><small>${tested.length} tests · ${total} questions</small><h2>Test results</h2>
+  const results = `<section class="testBreakdown"><h2>Test results</h2><p class="headNote">${tested.length} tests · ${total} questions</p>
     ${records.map(t => t.rows.length ? `<a class="testLine" href="${profileUrl(d, "outputs")}#${t.key}-1">
       <span>${esc(t.title)}</span><span class="scoreBar"><i style="width:${100*t.acc}%"></i></span>
       <span>${t.hits}/${t.n}</span><strong>${pct(t.acc)}</strong><span>${t.med.toFixed(2)}s ↘</span></a>` :
       `<div class="testLine missing"><span>${esc(t.title)}</span><span>No complete run</span></div>`).join("")}
     <p>Times are medians. Overall accuracy and time give equal weight to MMLU-Pro and MATH-500 only.</p></section>`;
-  const familyTable = `<section class="profilePeers"><small>${peers.length} tested ${esc(d.family)} ${peers.length === 1 ? "build" : "builds"}</small><h2>Family comparison</h2>
+  const familyTable = `<section class="profilePeers"><h2>Family comparison</h2><p class="headNote">${peers.length} tested ${esc(d.family)} ${peers.length === 1 ? "build" : "builds"}</p>
     <div class="peerRow captions"><span>Build</span><span>File</span><span>Accuracy</span><span>Time</span></div>
     ${peers.map(m => `<button class="peerRow" data-id="${m.id}" aria-haspopup="dialog" ${m===d?'aria-current="true"':""}>
       <span>${esc(m.label)}<code>${esc(m.quant)}</code></span><span>${gb(m.file)}</span>
@@ -155,13 +155,12 @@ function showProfile(root, d, archive) {
     <p>Reference files only. No scores are inferred for these downloads.</p>
     ${Object.entries(catalog.quants).sort((a,b)=>b[1]-a[1]).map(([q,bytes]) =>
       `<a href="${esc(catalog.source)}"><code>${esc(q)}</code><span>${gb(bytes/1e9)} ↗</span></a>`).join("")}</details>` : "";
-  const outputs = `<section class="answerExplorer"><div><small>${total} recorded answers</small>
-    <h2>Question by question</h2><p>Choose a square to inspect the answer. <b class="passKey">■ Correct</b> · <b class="failKey">× Missed</b></p>
+  const outputs = `<section class="answerExplorer"><div><h2>Question by question</h2><p>${total} recorded answers. Choose a square to inspect the answer. <b class="passKey">■ Correct</b> · <b class="failKey">× Missed</b></p>
     ${tested.map(t=>`<div class="answerSet"><div><b>${esc(t.title)}</b><span>${t.hits}/${t.n} · ${pct(t.acc)}</span></div>
       <div class="answerMap">${t.rows.map((r,i)=>`<a href="#${t.key}-${i+1}" class="${r.passed?"hit":"miss"}"
        aria-label="${esc(t.title)} question ${i+1}, ${r.passed?"correct":"missed"}">${r.passed?"":"×"}</a>`).join("")}</div></div>`).join("")}</div>
     <div id="response"></div></section>`;
-  const details = `<section id="record"><small>RTX 5070 · 12 GB · Ollama</small><h2>Build details</h2>
+  const details = `<section id="record"><h2>Build details</h2><p class="headNote">RTX 5070 · 12 GB · Ollama</p>
     <p><code>${esc(d.key)}</code> · ${esc(info.parameters)} parameters · ${esc(d.quant)}</p>
     <p>SHA-256 <code>${esc(info.sha256)}</code></p>
     ${info.ollama_gpu_gb && info.ollama_total_gb ? `<p>Ollama reported ${info.ollama_gpu_gb} GB on the GPU out of ${info.ollama_total_gb} GB total.</p>` : ""}

@@ -89,7 +89,7 @@ function mountSearch(k) {
 function mountIndex() {
   const initial = view;
   $("#tools").innerHTML =
-    `<nav aria-label="Jump to section">${chapters.map((k, i) => `<a href="#${k}"><span>0${i + 1}</span>${views[k]}</a>`).join("")}<a href="#intro" aria-label="Back to top" title="Back to top">↑</a></nav>`;
+    `<nav aria-label="Jump to section">${chapters.map((k) => `<a href="#${k}">${views[k]}</a>`).join("")}<a href="#intro" aria-label="Back to top" title="Back to top">↑</a></nav>`;
   $("#content").innerHTML = chapters
     .map(
       (k) =>

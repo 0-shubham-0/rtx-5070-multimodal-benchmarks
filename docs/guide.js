@@ -136,7 +136,7 @@ function formatPrompt(prompt, key) {
     return prompt
       .replace(/(must pass this test:)\s*([\s\S]+)$/, "$1\n```python\n$2\n```")
       .split(/```python\n([\s\S]*?)\n?```/)
-      .map((s, i) => i % 2 ? `<code class="codeBlock">${Bench.esc(s)}</code>` : Bench.esc(s.trim()))
+      .map((s, i) => i % 2 ? `<code class="codeBlock" tabindex="0" role="region" aria-label="Code">${Bench.esc(s)}</code>` : Bench.esc(s.trim()))
       .join("");
   if (key !== "math-500") return Bench.esc(prompt);
   return prompt
@@ -151,6 +151,7 @@ function formatPrompt(prompt, key) {
     .join("");
 }
 function launchGuide() {
+  document.title = B.suites[guide].title + " test · The Local Index";
   const k = guide,
     info = guides[k] || {
       title: B.suites[k].title,
@@ -175,10 +176,10 @@ function launchGuide() {
   const attempts = new Map(cases.map((c) => [c.id, []]));
   for (const row of suite.results) attempts.get(row[1])?.push(row);
   $("main").innerHTML =
-    `<div class="examples guide"><small>Benchmark guide</small><h1>${esc(info.title)}</h1>
+    `<div class="examples guide"><h1>${esc(info.title)}</h1>
   ${testTabs(k)}
   <p class="lead">${info.intro}</p>
-  <div class="lesson"><section id="challenge"></section><section class="source"><h3>Inside the sample</h3><p>${info.selection}</p><h3>Source</h3><a href="${info.link}" target="_blank" rel="noopener">${info.source} ↗</a><p>${info.credit}</p>
+  <div class="lesson"><section id="challenge"></section><section class="source"><h2 class="sub">Inside the sample</h2><p>${info.selection}</p><h2 class="sub">Source</h2><a href="${info.link}" target="_blank" rel="noopener">${info.source} ↗</a><p>${info.credit}</p>
   ${info.paper ? `<a href="${info.paper}" target="_blank" rel="noopener">Research paper ↗</a>` : ""}</section></div>
   <h2>Where models struggled</h2>${isCode(k) ? `<p>The ten hardest tasks. Each bar shows how many of the ${attempts.get(cases[0].id).length} builds passed.</p>
   <div class="subjects codeTasks">${cases
@@ -213,7 +214,7 @@ function launchGuide() {
     $("#challenge").innerHTML =
       `<small>Try a question · ${esc(c.topic.replace("level", "Level ") || suite.title)}</small>
     <div class="prompt">${cleanPrompt(c, k)}</div>
-    <details><summary>${isCode(k) ? "See which builds passed" : "Reveal answer and results"}</summary>${isCode(k) ? "" : `<h3>Answer &nbsp; ${esc(c.expected)}</h3>`}<p>${passed.length} of ${rows.length} builds got it right.</p>
+    <details><summary>${isCode(k) ? "See which builds passed" : "Reveal answer and results"}</summary>${isCode(k) ? "" : `<h2 class="sub">Answer &nbsp; ${esc(c.expected)}</h2>`}<p>${passed.length} of ${rows.length} builds got it right.</p>
     <div class="attempts">${rows.map(([key, , answer, pass, sec]) => {
       const model = models.find(m => m.key === key);
       const name = model

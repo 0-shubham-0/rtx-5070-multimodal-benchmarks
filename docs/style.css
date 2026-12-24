@@ -161,6 +161,7 @@ h3 {
   font-weight: 650;
   line-height: 1.06;
   letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 h1 {
   font-size: clamp(42px, 4.65vw, 68px);
@@ -188,7 +189,8 @@ aside > div,
   color: var(--dim);
 }
 p {
-  max-width: 74ch;
+  max-width: 58ch;
+  text-wrap: pretty;
   font-size: 14px;
   margin-top: 8px;
   line-height: 1.65;
@@ -309,7 +311,7 @@ select {
 .tier small {
   color: inherit;
   letter-spacing: 0.3px;
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 5px;
 }
 .tier > div {
@@ -528,7 +530,7 @@ aside b,
 .stats b {
   color: var(--ink);
 }
-aside button {
+aside .action {
   width: 100%;
   margin-top: 25px;
 }
@@ -918,7 +920,7 @@ article .links a {
   .row.labels,
   .labels button,
   i {
-    font-size: 11px;
+    font-size: 12px;
   }
   .size,
   .branch {
@@ -944,7 +946,7 @@ article .links a {
   .size i,
   .size code {
     display: block;
-    font-size: 11px;
+    font-size: 12px;
     margin: 0;
   }
   .size code {
@@ -974,10 +976,20 @@ article .links a {
     font-size: 12px;
   }
   .duel > div {
-    grid-template-columns: 34% 32% 34%;
+    grid-template-columns: minmax(0, 1fr) 34% minmax(0, 1fr);
+  }
+  .duel > div:first-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .duel > div:first-child > b {
+    display: none;
+  }
+  .duel span {
+    text-align: center;
   }
   .duel select,
-  .duel button {
+  .duel .action {
     font-size: 12px;
     padding: 8px 4px;
   }
@@ -1286,7 +1298,7 @@ header {
 .palette small {
   display: block !important;
   margin: 0 0 10px !important;
-  font-size: 11px;
+  font-size: 12px;
 }
 .palette [data-theme] {
   padding: 8px;

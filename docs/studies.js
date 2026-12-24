@@ -33,7 +33,7 @@ function thinkingStudy() {
       .map((r) => ({ off: r, on: on.get(r.id), c: questions.get(r.id) }));
   };
   const list = (title, items) => items.length
-    ? `<h4>${title}</h4>${items.map(({ off, on, c }) => `<details><summary>${esc(c.topic)}<span>${esc(off.answer || "none")} ${verdict(off.passed)} → ${esc(on.answer || "none")} ${verdict(on.passed)}</span></summary>
+    ? `<h3>${title}</h3>${items.map(({ off, on, c }) => `<details><summary>${esc(c.topic)}<span>${esc(off.answer || "none")} ${verdict(off.passed)} → ${esc(on.answer || "none")} ${verdict(on.passed)}</span></summary>
       <div class="prompt">${cleanPrompt(c, "mmlu-pro")}</div><p>Right answer <b>${esc(c.expected)}</b>. ${off.sec.toFixed(1)}s without thinking, ${on.sec.toFixed(1)}s with it.${on.cut ? " Thinking used up the whole output limit." : ""}</p></details>`).join("")}`
     : "";
   return `<p class="lead">Barely, on these questions. Thinking changed the score by two answers at most, and answers took 6 to 14 times longer.</p>
@@ -43,7 +43,7 @@ function thinkingStudy() {
       return { n: mine.length, hits: mine.filter((r) => r.passed).length, sec: Bench.median(mine.map((r) => r.sec)), cut: mine.filter((r) => r.cut).length };
     });
     const fixed = change(model, 0), broken = change(model, 1);
-    return `<section><h3>${studyName(model)}</h3>
+    return `<section><h2 class="sub">${studyName(model)}</h2>
       ${studyBar("Off", off.hits, off.n, off.sec.toFixed(1) + "s")}${studyBar("On", on.hits, on.n, on.sec.toFixed(1) + "s")}
       <p>${on.cut} answers were cut off while still thinking.</p>
       ${list("Fixed by thinking", fixed)}${list("Broken by thinking", broken)}</section>`;
@@ -64,7 +64,7 @@ function qwenStudy() {
   return `<p class="lead">They tied at 39 out of 40, and Qwen 3.8 answered three times faster.</p>
   <div class="studyGroups two">${names.map((model) => {
     const mine = cases.map((c) => by.get(model + c.id));
-    return `<section><h3>${studyName(model)}</h3>
+    return `<section><h2 class="sub">${studyName(model)}</h2>
       ${Object.entries(topics).map(([k, name]) => {
         const some = cases.filter((c) => c.topic === k).map((c) => by.get(model + c.id));
         return studyBar(name, some.filter((r) => r[3]).length, some.length, Bench.median(some.map((r) => r[4])).toFixed(1) + "s");
@@ -98,7 +98,7 @@ function readingStudy() {
   <div class="studyGroups two">${Object.entries(kinds).map(([k, [name, help]]) => {
     const ranked = models.filter((m) => m.tasks[k]).map((m) => ({ name: m.model, ...m.tasks[k] }))
       .sort((a, b) => b.passed - a.passed || a.seconds - b.seconds);
-    return `<section><h3>${name}</h3><p>${help}</p>
+    return `<section><h2 class="sub">${name}</h2><p>${help}</p>
       ${ranked.map((m) => studyBar(studyName(m.name), m.passed, m.n, m.seconds.toFixed(m.seconds < 10 ? 2 : 1) + "s")).join("")}
       ${ranked.filter((m) => m.cut === m.n).map((m) => `<p>${studyName(m.name)} hit the output limit on every page.</p>`).join("")}</section>`;
   }).join("")}</div>
@@ -114,6 +114,6 @@ function launchStudy() {
   document.title = studies[study][0] + " · The Local Index";
   $("header").innerHTML =
     brand + `<div class="links">${examplesLink}<a href="./">← Benchmarks</a></div>`;
-  $("main").innerHTML = `<div class="examples study"><small>Side test</small><h1>${studies[study][1]}</h1>
+  $("main").innerHTML = `<div class="examples study"><h1>${studies[study][1]}</h1>
     ${testTabs(study)}${{ thinking: thinkingStudy, qwen: qwenStudy, ocr: readingStudy }[study]()}</div>`;
 }

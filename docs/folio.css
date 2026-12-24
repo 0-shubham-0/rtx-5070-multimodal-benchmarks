@@ -108,13 +108,12 @@
   font: 560 18px Fraunces;
   white-space: nowrap;
 }
-.folio #tools a span {
-  font: 500 11px Plex;
-  color: var(--dim);
+@media (hover: hover) {
+  .folio #tools a:hover {
+    color: var(--accent);
+  }
 }
-.folio #tools a[aria-current],
-.folio #tools a[aria-current] span,
-.folio #tools a:hover {
+.folio #tools a[aria-current] {
   color: var(--accent);
 }
 .folio #tools a:last-child {
@@ -191,10 +190,12 @@
     scale 0.18s,
     box-shadow 0.18s;
 }
-.chapter .tiles button:hover {
-  scale: 1.2;
-  box-shadow: 0 3px 8px #0002;
-  z-index: 1;
+@media (hover: hover) {
+  .chapter .tiles button:hover {
+    scale: 1.2;
+    box-shadow: 0 3px 8px #0002;
+    z-index: 1;
+  }
 }
 .chapter meter {
   transform-origin: left;
@@ -215,7 +216,7 @@
   color: #1c1d19;
 }
 .folio .chapter .build b {
-  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 88%, var(--ink));
 }
 .folio[data-mode="dark"] {
   color-scheme: dark;
@@ -307,7 +308,7 @@
   }
   @supports (animation-timeline: view()) {
     .folio .chapter:not(:first-child) .heading h2,
-    .folio .guide h2 {
+    .folio .guide h2:not(.sub) {
       animation: chapter-rise linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 32%;
@@ -316,7 +317,7 @@
 }
 @keyframes chapter-rise {
   from {
-    translate: 0 22px;
+    translate: 0 5px;
     letter-spacing: -0.075em;
   }
   to {
@@ -409,14 +410,26 @@
   }
 }
 @media (max-width: 820px) {
-  .folio #tools a span {
-    display: none;
-  }
   .folio #tools a {
     font-size: 14px;
   }
   .chapter {
     padding: 32px 0;
+  }
+  /* Title first, then its search box. */
+  .chapter:has(> .search) {
+    display: flex;
+    flex-direction: column;
+  }
+  .chapter:has(> .search) .chapterBody {
+    display: contents;
+  }
+  .chapter:has(> .search) .chapterBody > * {
+    min-width: 0;
+  }
+  .chapter:has(> .search) .heading {
+    order: -1;
+    margin-bottom: 14px;
   }
   .chapter .search {
     position: relative;
@@ -457,10 +470,6 @@
   .folio #tools a:last-child {
     display: none;
   }
-  .folio #tools a span {
-    display: inline;
-    font-size: 10px;
-  }
   .chapter .sampleNote a {
     margin-left: 0;
     display: block;
@@ -481,10 +490,7 @@
     gap: 6px;
   }
   .folio header .links a {
-    font-size: 11px;
-  }
-  .folio #tools a span {
-    display: none;
+    font-size: 12px;
   }
 }
 
@@ -685,7 +691,7 @@
   .weightRow span:first-child i {
     display: inline;
     margin-left: 3px;
-    font-size: 11px;
+    font-size: 12px;
   }
   /* Align the bar with the name and GB value, independent of wrapped details. */
   .weightRow::before {
@@ -703,7 +709,7 @@
   .weightRow code {
     grid-column: 1;
     grid-row: 2;
-    font-size: 11px;
+    font-size: 12px;
     overflow-wrap: anywhere;
   }
   .weightRow strong {
@@ -713,7 +719,7 @@
   .folio .size .weightRow b {
     grid-row: 2;
     grid-column: 2;
-    font-size: 11px;
+    font-size: 12px;
   }
   .weightRow span:last-child {
     grid-column: 3;

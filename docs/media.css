@@ -78,7 +78,7 @@
 }
 .scoreNote {
   margin-top: 12px;
-  max-width: 74ch;
+  max-width: 58ch;
 }
 
 .strip {
@@ -97,8 +97,13 @@
   overflow: hidden;
   opacity: 0.62;
 }
-.strip button:is(:hover, [aria-pressed="true"]) {
+.strip button[aria-pressed="true"] {
   opacity: 1;
+}
+@media (hover: hover) {
+  .strip button:hover {
+    opacity: 1;
+  }
 }
 .strip button[aria-pressed="true"] {
   outline: 3px solid var(--accent);
@@ -126,7 +131,7 @@
   margin-top: 6px;
   font-size: 17px;
   line-height: 1.5;
-  max-width: 78ch;
+  max-width: 60ch;
   color: var(--ink);
 }
 .promptLine .pages {
@@ -574,7 +579,7 @@
   clip-path: inset(50%);
 }
 .study .lead {
-  max-width: 60ch;
+  max-width: 50ch;
   margin: 26px 0;
   color: var(--ink);
   font-size: 21px;
@@ -583,7 +588,7 @@
   margin: 48px 0 12px;
 }
 .study > p {
-  max-width: 74ch;
+  max-width: 58ch;
   margin-bottom: 12px;
 }
 .study > .tasks:last-child {
@@ -601,9 +606,10 @@
   border-top: 1px solid var(--ink);
   padding-top: 14px;
 }
-.studyGroups h4 {
+.studyGroups h3 {
   margin: 18px 0 4px;
-  font-size: 14px;
+  font: 650 14px/1.5 Manrope, sans-serif;
+  letter-spacing: 0;
 }
 .studyGroups p {
   margin: 6px 0 10px;
@@ -703,7 +709,7 @@
   text-align: left;
 }
 .tableWrap td {
-  background: color-mix(in srgb, var(--accent) calc(var(--part, 0%) * 0.6), transparent);
+  background: color-mix(in srgb, var(--accent) calc(var(--part, 0%) * 0.5), transparent);
 }
 .tableWrap .none {
   color: var(--dim);
@@ -720,5 +726,98 @@
   }
   .study .lead {
     font-size: 18px;
+  }
+}
+
+/* Shared polish: subheads, skip link, picture edges and tap areas. */
+.examples h2.sub {
+  margin: 18px 0 10px;
+  font-size: 21px;
+  font-weight: 650;
+}
+.examples .source h2.sub:first-child,
+.studyGroups h2.sub {
+  margin-top: 0;
+}
+.skip {
+  position: fixed;
+  z-index: 200;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--bg);
+  translate: 0 -80px;
+}
+.skip:focus {
+  translate: 0;
+}
+main:focus {
+  outline: none;
+}
+.examples :is(.shots, .wipe, .strip) img {
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+}
+.codeTasks a {
+  display: inline-block;
+  padding-block: 2px;
+}
+[data-mode="dark"] .examples :is(.shots, .wipe, .strip) img {
+  outline-color: oklch(1 0 0 / 0.1);
+}
+.legend .stateFilter .status {
+  color: inherit;
+  font: inherit;
+}
+.brand,
+.search input,
+.labels button,
+.output > button,
+.attempts button,
+:is(footer, .future, .source, .heading, .profileBar, .profileActions, .weightCompare, .answerNav, .sampleNote) a,
+footer button,
+.compareLink {
+  min-height: 28px;
+}
+:is(.future, .source, .heading, .sampleNote, .profileBar, .profileActions, .answerNav) a,
+.compareLink {
+  display: inline-flex;
+  align-items: center;
+}
+.lineupRow strong a,
+.nowTesting a {
+  display: inline-block;
+  padding-block: 2px;
+}
+.folio button.term {
+  padding-block: 1px;
+}
+.guide [data-guide-method] {
+  min-height: 28px;
+}
+@media (max-width: 360px) {
+  .tiles {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+:is(.profile, .guide) summary {
+  padding-block: 5px;
+}
+@media (max-width: 700px) {
+  /* Below 16px, iOS zooms the page when a field gets focus. */
+  .folio .search input,
+  .folio select {
+    font-size: 16px;
+  }
+  .folio header .links > a,
+  .folio .brand,
+  .profileBar a,
+  :is(.future, .answerNav) a,
+  footer :is(a, button),
+  .compareLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
   }
 }
